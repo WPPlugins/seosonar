@@ -1,0 +1,37 @@
+/* SEOsonar: its box on the home screen of the WordPress admin. Loaded on that screen only.
+   The circle of the health score is not styled here: it has its own file, assets/gauge.css, shared with the SEOsonar dashboard. */
+#seosonar_home .nxh { --nxh-good: #15803d; --nxh-good-soft: #dcfce7; --nxh-warn: #b45309; --nxh-warn-soft: #fef3c7; --nxh-bad: #b91c1c; --nxh-bad-soft: #fee2e2; --nxh-ink: #0f172a; --nxh-muted: #64748b; --nxh-line: #e2e8f0; color: var(--nxh-ink); }
+#seosonar_home .nxh > p, #seosonar_home .nxh-top > p { margin: 0; }
+#seosonar_home .nxh-top { padding: 6px 0 18px; border-bottom: 1px solid var(--nxh-line); text-align: center; }
+#seosonar_home .nxh-sub { color: var(--nxh-muted); font-size: 13px; }
+#seosonar_home .nxh-title { display: inline-flex; align-items: center; gap: 8px; }
+#seosonar_home .nxh-title svg { flex: 0 0 auto; display: block; }
+/* The lines of the circle (0.71.0), one row each, in the order of its parts: a dot in the colour of the part, the name, the count. */
+#seosonar_home .nxh-lines { margin: 0; padding: 0; list-style: none; }
+#seosonar_home .nxh-lines li { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--nxh-line); font-size: 13px; line-height: 1.5; }
+#seosonar_home .nxh-line .nxh-dot { flex: 0 0 auto; align-self: center; width: 9px; height: 9px; }
+#seosonar_home .nxh-line.is-good .nxh-dot { background: #16a34a; }
+#seosonar_home .nxh-line.is-warn .nxh-dot { background: #d97706; }
+#seosonar_home .nxh-line.is-bad .nxh-dot { background: #dc2626; }
+#seosonar_home .nxh-line-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+#seosonar_home .nxh-line-name a { color: var(--nxh-ink); text-decoration: none; }
+#seosonar_home .nxh-line-name a:hover, #seosonar_home .nxh-line-name a:focus { text-decoration: underline; }
+#seosonar_home .nxh-line-weight { margin-left: 4px; padding: 0 7px; border-radius: 999px; background: #eef2f7; color: var(--nxh-muted); font-size: 12px; white-space: nowrap; }
+#seosonar_home .nxh-line-count { flex: 0 0 auto; color: var(--nxh-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#seosonar_home .nxh-rows { margin: 0; padding: 0; list-style: none; }
+#seosonar_home .nxh-rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--nxh-line); font-size: 13px; }
+#seosonar_home .nxh-label { font-weight: 600; }
+#seosonar_home .nxh-figs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+#seosonar_home .nxh-fig { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--nxh-muted); }
+#seosonar_home .nxh-fig strong { color: var(--nxh-ink); }
+#seosonar_home .nxh-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nxh-muted); }
+#seosonar_home .nxh-fig.is-good .nxh-dot { background: var(--nxh-good); }
+#seosonar_home .nxh-fig.is-warn .nxh-dot { background: var(--nxh-warn); }
+#seosonar_home .nxh-fig.is-bad .nxh-dot { background: var(--nxh-bad); }
+#seosonar_home .nxh-count { display: inline-block; min-width: 14px; padding: 1px 9px; border-radius: 999px; text-align: center; text-decoration: none; font-size: 13px; line-height: 1.5; }
+#seosonar_home .nxh-count.is-good { background: var(--nxh-good-soft); color: var(--nxh-good); }
+#seosonar_home .nxh-count.is-warn { background: var(--nxh-warn-soft); color: var(--nxh-warn); }
+#seosonar_home .nxh-count.is-bad { background: var(--nxh-bad-soft); color: var(--nxh-bad); }
+#seosonar_home a.nxh-count:hover, #seosonar_home a.nxh-count:focus { text-decoration: underline; }
+#seosonar_home .nxh-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-top: 14px; }
+#seosonar_home .nxh-when { color: var(--nxh-muted); font-size: 12px; }

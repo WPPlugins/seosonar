@@ -1,0 +1,32 @@
+.seosonar-inspector-open, .seosonar-inspector { position: fixed; right: 16px; bottom: 16px; z-index: 99990; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.seosonar-inspector-open { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 0; border-radius: 999px; background: #0c6fa6; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, .25); }
+.seosonar-inspector-open:hover { background: #0a5f8f; }
+.seosonar-inspector-open[hidden] { display: none; }
+.seosonar-inspector-logo { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff 0 2px, transparent 3px), #19b3e6; }
+.seosonar-inspector-dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa5b1; }
+.seosonar-inspector-dot.is-good, .seosonar-inspector-flag.is-good, .seosonar-inspector-score.is-good { background: #1a7f37; }
+.seosonar-inspector-dot.is-ok { background: #bf8700; }
+.seosonar-inspector-dot.is-bad { background: #c23b3b; }
+.seosonar-inspector { width: 360px; max-width: calc(100vw - 32px); background: #fff; color: #1d2327; border-radius: 12px; box-shadow: 0 12px 40px rgba(15, 23, 42, .3); overflow: hidden; }
+.seosonar-inspector[hidden] { display: none; }
+.seosonar-inspector-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #f4f7fb; border-bottom: 1px solid #e3e8ef; }
+.seosonar-inspector-head strong { font-size: 14px; }
+.seosonar-inspector-score { margin-left: auto; padding: 2px 9px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; background: #9aa5b1; }
+.seosonar-inspector-score small { font-weight: 500; opacity: .8; }
+.seosonar-inspector-score.is-ok { background: #bf8700; }
+.seosonar-inspector-score.is-bad { background: #c23b3b; }
+.seosonar-inspector-close { margin-left: 6px; border: 0; background: transparent; font-size: 20px; line-height: 1; color: #50575e; cursor: pointer; }
+.seosonar-inspector-list { margin: 0; padding: 8px 14px 4px; }
+.seosonar-inspector-list > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid #f0f2f5; }
+.seosonar-inspector-list > div:last-child { border-bottom: 0; }
+.seosonar-inspector-list dt { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: #646970; }
+.seosonar-inspector-list dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.seosonar-inspector-value { color: #1d2327; }
+.seosonar-inspector-count { color: #646970; font-size: 12px; }
+.seosonar-inspector-none { color: #8a929b; font-style: italic; }
+.seosonar-inspector-flag { display: inline-block; padding: 1px 7px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 600; }
+.seosonar-inspector-flag.is-bad { background: #c23b3b; }
+.seosonar-inspector-actions { margin: 4px 14px 14px; }
+.seosonar-inspector-edit { display: inline-block; font-size: 13px; color: #0c6fa6; text-decoration: none; font-weight: 600; }
+.seosonar-inspector-edit:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) { .seosonar-inspector { background: #1e242c; color: #e6e9ee; } .seosonar-inspector-head { background: #262d36; border-bottom-color: #343c47; } .seosonar-inspector-list > div { border-bottom-color: #2a313b; } .seosonar-inspector-value { color: #e6e9ee; } }

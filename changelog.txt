@@ -1,0 +1,914 @@
+SEOsonar — older versions
+The latest versions are in readme.txt.
+
+= 1.3.9 =
+One point of an outside review of 1.3.8.
+
+* Security: llms.txt now writes the address that was checked, not the address as typed. An address of the "main pages" typed with parameters after a "?" (or a "#" part) was checked by its path only: when WordPress or your front showed a page at that path, the line was written with the parameters, which nothing had checked. The line now carries the address WordPress gives to the category or archive, or the one your front declared.
+* New: under the "Main pages" field, the screen names the addresses listed without their parameters. Tick one to list that very address as typed.
+* Fixed: on a phone, a long address under the "Main pages" field goes to the next line instead of being cut.
+
+= 1.3.8 =
+One point of an outside review of 1.3.7, closed whole this time.
+
+* Security: llms.txt no longer lists, on trust, an address of the "main pages" at which nothing public is known. Until now such an address was written as a page made elsewhere. A page withdrawn and renamed before 1.3.7, or one WordPress could not match to its address, kept its line that way (its address only, never its text). An address is now listed when a public page of the site lives there, when WordPress makes it itself (the archive of a content type, a category, a tag, the page of an author), or when the plugin of your separate front declares it.
+* New: under the "Main pages" field, the llms.txt screen names the addresses left out and says why. For an address WordPress knows no page for, a box lets you say that your front or another tool really shows a public page there: ticked, the address is listed. A tick never lists a page of the site that is not public.
+* To check after the update: if your list of main pages holds addresses served by your front or by another tool, open Tools > llms.txt and tick them.
+
+= 1.3.7 =
+Three points of an outside review of 1.3.6. Each one has a test that fails on 1.3.6.
+
+* Security: when a page or a post leaves the public side (private, draft, password, trash), llms.txt and llms-full.txt are now always made again at the end of that request. Before, this was done at once only when the files were known to name the page. A page that shows the excerpt of another post without a link to it (a Query Loop block, for instance) kept that text in llms-full.txt until the next planned build.
+* Security: an address typed in the "main pages" list of llms.txt stays tied to its page. When that page is made private and renamed, or deleted, its line leaves llms.txt. Before, the address no longer led to the page, and the line stayed. A page renamed while it stays public keeps its line, with its new address.
+* Security: Quick Edit, the "Bulk Edit" of WordPress, the SEO box and the REST route now use the limit of the bulk editor for the content type, not a fixed limit of 10. On a content type of a few pages, most of them can no longer be kept out of search engines from these screens without the confirmation the bulk editor asks for.
+
+= 1.3.6 =
+A full security review of 1.3.5 was run before this version. Every point below was reproduced on a test site first.
+
+* Security: llms.txt and llms-full.txt are now always made as an anonymous visitor, whoever starts the build. Before, a build started by someone signed in (a save, the "make it again" button, a page being withdrawn) could put the titles and excerpts of drafts, private and scheduled posts in llms-full.txt, through a Query Loop block of a listed page.
+* Security: while SEOsonar is locked, the refusal now sits in front of every handler WordPress can run. A request that spelled the name of an action in an unusual way could pass the lock and switch it off.
+* Security: changing the lock or switching it off asks for its current password again. Wrong tries are counted for the whole site as well as by person, and the secret answer can be tried a few times a day only.
+* Security: one count for every way to keep pages out of search engines. The "Bulk Edit" of WordPress, Quick Edit, the SEO box and the REST route now go through the count the bulk editor and the spreadsheet import use. The "Bulk Edit" choice asks for the right to the risky tools. Past the limit the page keeps its index rule, its other fields are saved, and a notice says where to confirm.
+* Security: renaming a page no longer removes or takes over a redirection someone typed or imported. Only the redirections the plugin wrote by itself follow a rename.
+* Security: on a site with a separate front, the address of a redirection handed to the front always starts with one slash. A crafted address could be read as another site. The Next.js kit refuses such an address too: update the kit files on your front.
+* Security: a "redirect" custom field read from The SEO Framework is imported as a redirection that is switched off, for you to check and switch on.
+* Security: text of a page that is not public no longer reaches public tags: the page of the posts or the shop page once made private, the title of a private parent page (%parent_title%), the fields of a product behind a password, the table of contents of a protected post placed outside its text, the address of a main page of llms.txt made private.
+* Security: the image for sharing of a page can only be an image the person may see.
+* Security: the sitemap files are removed when sitemaps are switched off, when another SEO plugin takes over and when the plugin is deactivated; the llms files written in the site folder are removed on deactivation.
+* Security: the activity log (Pro) takes lines only from people who can edit content or use SEOsonar, with a limit by account.
+* Smaller fixes: the redirections CSV, the replace mode of the import (asked again for each run), the "check" buttons of llms.txt and IndexNow (no redirection followed), a limit on keyphrase suggestions, the SEO right on WooCommerce product codes, pages behind a password in the lists of related pages, sub-pages, breadcrumbs and site structure.
+
+= 1.3.5 =
+* Security: the spreadsheet import and the bulk editor no longer look at the index rule a page has of its own to count what they keep out of search engines. A line counts by what it writes and by the rule of its content type alone, so a rule changed by someone else before the line is written cannot make the count too low. A page that was already out may be counted once too often; a page is never hidden uncounted.
+* Security: during a lot of the import, the rule of a content type is read from the database again just before a line that was not counted is written. If that type has been kept out meanwhile, the lot stops in front of the line and the next one counts it.
+* Security: a confirmation of the import holds for the number of pages the screen showed, and for no more. If the file hides more pages when it is confirmed, or later while it is written, the confirmation is asked again under the new number. The screen now shows it in the middle of a file too, and waits.
+* Security: an import line is written only if each cell it changes still holds what the check screen showed. If someone else changed the item after the check, the line is left out, their change is kept, and the result names the lines to send again.
+* Security: llms.txt reads nothing of a page that is not public. A static home page made private, put back to draft or given a password is no longer described from its own text: its line says the tagline of the site. A main page you chose and later withdrew leaves the file whole, its address too. The database is asked before anything is written.
+
+= 1.3.4 =
+* Security: a sitemap or an llms.txt that starts again because another request has just hidden a page reads the site again, not what its own process remembers of it, and asks the database once more which pages are public just before it writes. The video sitemap and Autopilot ask the same just before a page is written or sent.
+* Security: an unlock of the lock is tied to the exact record the request proved itself against (the password or the answer it gave, or the record it has just written). If the password is changed by someone else between the check and the unlock, the unlock opens nothing. A request that has proved nothing opens nothing.
+* Security: the spreadsheet import counts what a file keeps out of search engines lot by lot, just before each lot is written, with the settings of that moment: a content type kept out since the file was sent is taken into account, and the proof is asked then.
+
+= 1.3.3 =
+* Security: a page whose password is made of spaces only is a page behind a password everywhere. MySQL and MariaDB take such a text for an empty one when asked "is it equal to nothing?", so the plugin no longer asks that way: sitemaps, video and news sitemaps, llms.txt, broken links, link suggestions, Autopilot and the bulk AI writer ask for the length, and the video and news sitemaps look at the page itself before they write anything of it.
+* Security: the spreadsheet import counts the pages a file would keep out of search engines first, and decides whether a proof is needed with the number that count returned: two files sent at the same instant cannot both pass under the limit.
+* Security: the lock is written only if it is still the record the request read. A recovery and a new password sent at the same instant can no longer write over one another; the second is refused and opens nothing. The roles and the client mode are written the same way.
+* Security: a save of the settings is laid over the settings as they are at that moment, and is refused if another save lands while it is being written: a switch someone has just turned off is not turned back on by a save made from another screen.
+* Tests: every suite now also runs on MariaDB, the kind of database most WordPress sites use.
+
+= 1.3.2 =
+* Security: a page that stops being public (unpublished, deleted, put behind a password, kept out of search engines, or of a content type a setting takes out) now leaves every sitemap in the same request. Its line goes from the sitemap of its content type; the video and the news sitemaps that name it are removed and made again without it. This holds when the video is taken out of the page in the same save.
+* Security: a sitemap or an llms.txt that is being made when a page is hidden is no longer written from the older list: the build sees it, reads again and writes without the page.
+* Security: wrong tries on the lock are counted before the password or the answer is compared, in one move: guesses sent at the same instant cannot share a try. The box that asks the password before a risky action counts its tries the same way.
+* Security: when the database refuses a write, nothing is opened and nothing is said done: the lock, its recovery, the secret shared with a separate front, the settings, the roles, the client mode, a key removed.
+* Security: the bulk editor counts the pages a save would keep out of search engines before it saves them; the spreadsheet import adds to the same count. The limits per minute (saves, AI requests, messages from the front) are counted in one move too.
+* Security: the broken links report, its figures and its background checks leave out a page that is no longer public even before its rows are cleaned.
+* Security: a bulk AI run never reads a page behind a password. A separate front is told to refresh a page that is hidden, at the address it had.
+
+= 1.3.1 =
+* Simpler menu: the big titles of the header (Settings, Integrations, Tools) are plain links to the first of their screens. The list that opened under each of them is gone: it said twice what the menu of the screens already says, beside the screen on a wide window and in a row above it on a narrow one, and it hid the screen it opened over. The search of the settings still finds every screen.
+* Security: recovering the lock with the secret answer now closes every unlock made before it, in every session. Setting the lock up, changing its password or switching it off is for administrators.
+* Security: a page that stops being public (put behind a password, unpublished, or kept out of search engines) leaves the video sitemap and llms.txt in the same request, instead of a few minutes later: both carry words of the page.
+* Security: the spreadsheet import and export ask for the same permission as the bulk editor (the risky tools), since both change many pages at once.
+* Security: only one save of a person runs through the count of pages hidden at a time; what holds that turn is taken, taken over and let go of in single statements.
+* Security: the broken links report forgets the pages that are no longer public at every background pass.
+* Security, Pro: an update installs only if the version the signed answer names is newer than the one installed, is the one WordPress offered, and is the one written in the archive.
+
+= 1.3.0 =
+* New: video sitemap. The videos shown in your published pages (YouTube, Vimeo, and the video files of the site) are listed in a sitemap of their own, with the title and the description of their page and a thumbnail, and described to search engines on their page (VideoObject). A page set to noindex, behind a password or not published is left out, and so is a video without a thumbnail. On by default; a switch in SEOsonar > Sitemaps stops it.
+* New: news sitemap, for sites read by Google News. The articles of the last two days, with the name of the publication, its language, their date and their title; you choose the content types and the categories. The articles it lists are described as news articles (NewsArticle). Off by default.
+* New: a place customers come to (Site identity). For a shop with a counter, an office, a restaurant: the kind of place, opening hours (a day can be cut in two), the link to the map, the coordinates and the price range. Your site is then announced as that local business, with its address. One place per site.
+* The setup asks whether customers come to your address, and its last step points to what is left to do (address and hours, Search Console).
+* AI generator, new option: the social title and description. Ticked, a click on "Write with AI" also proposes the two texts a page is shared with on social networks, in the same request; the AI writer proposes them with each page and saves them where the page has none. Off by default.
+* Pro, new: content planner (Tools > Content planner). One request to your AI service proposes five articles your site does not have yet, from the titles of your articles and, with Search Console connected, from the searches where your site shows in Google without being found first. A click makes the draft of an idea: its title, its headings, its keyphrase. Nothing is ever published by the planner.
+* Pro, Autopilot: new option "Write the social title and description too", off by default. They are written in the same request as the rest, where the page has none, noted in the journal and taken back with the rest.
+* Security: an account allowed to change the SEO settings but not to use the risky tools could save the settings of the sitemaps, of the text files (robots.txt) and of the redirections by sending a form by hand. The permission is now checked on what is saved, whatever screen the form names.
+* Security: an unlock of the password lock now belongs to one session of the browser, not to the account: another session of the same account has to unlock for itself. Setting a new password or a new answer closes every unlock made before it.
+* Security: the confirmation asked before many pages are kept out of search engines now also counts the pages that would inherit that rule from their content type ("Default" in the bulk editor, an empty cell in a spreadsheet), and two saves sent at the same instant can no longer slip past the count.
+* Security: the broken links report no longer reads the pages behind a password; what was kept of them is removed, and the report checks again as it is shown.
+* Security, Pro: an update is verified against its signed checksum every time WordPress installs it, also when what was kept of the last check has expired; an archive that does not come from the licence server is refused.
+
+= 1.2.0 =
+* Pro, new: Autopilot (Integrations > Autopilot). The SEO title and the meta description of the published pages that have none are written by the AI service in the background, with the service and the key of the AI generator. Three ways to work: Off; Propose (the texts wait in the AI writer until you accept them); Auto (the texts are saved by themselves).
+* Autopilot has limits it never crosses: it never replaces a text someone typed, never keeps a page out of search engines nor lets one back in, never touches a redirection, a canonical address, a file or a setting, and never writes for a page behind a password, a page kept out of search engines, or a page that says too little about itself. A title another page already has is not saved by itself: it waits for you.
+* You choose what it writes (titles, descriptions), for which kinds of pages, and how many pages a day at most (10 to 100): each page is one request to the AI service, paid with your own key, and an answer of the service that cannot be read counts too. It works a few pages an hour.
+* Everything Autopilot wrote is listed on its screen and can be taken back, page by page or all at once (after a confirmation). A text is only removed if it is still the one Autopilot wrote; a page taken back is left alone afterwards, and a text you emptied by hand is not written a second time.
+* With the activity log, each run of the background that wrote or proposed something has its line, under the name "Autopilot".
+
+= 1.1.0 =
+* New: the screens of a big title (Settings, Integrations) are listed in a menu beside the screen on a wide window, in place of the row of buttons above it. On a narrower window, and for the Tools with their wide tables, the row stays.
+* New: a search of the settings in the header. Type a word to find a screen or a field of the settings, and go to it: the field is brought into view and marked for a moment. The key "/" goes to the search.
+* New: every screen of SEOsonar is in the command palette of WordPress (Ctrl+K or Cmd+K), where WordPress loads it.
+* New: saving a screen of settings no longer loads the page again when only the values of its fields changed. The values kept by the server are put back in the fields and the screen says "Settings saved". When the save changes what the screen shows, the page is loaded again as before.
+* New on the dashboard: with Search Console connected, a card "Your site in Google" with the clicks, the impressions and the average position of the last 28 days, and the curve of the clicks day by day. The same curve is on the Search Console screen. It asks Google for one more answer per fetch (the clicks of each day).
+* Changed on the dashboard: the modules are a section that opens under its title, which says how many are on; it stays as you left it. Inside, the modules are cards on the whole width. A module that goes on or off at once (AI generator, Headless, llms.txt) has a switch, turned without loading the page again; one that needs a key or a choice first has a "Set up" button.
+* Changed: under the title of a card, a text of more than two lines is cut at two, with a "More" button.
+* Security: the spreadsheet import asks for the same confirmation as the Bulk editor before a file keeps many pages out of search engines: from 10 pages in all, or from half the published pages of one type of content (never for fewer than 3). The check screen says how many pages the file keeps out; nothing is written until the word is typed, or the password of the lock when the lock is on.
+* The "Lock" screen is now called "Security". Its address and what it holds are unchanged. A line under the password advises a password that is not the one of your WordPress account.
+* New: Settings > Advanced > Technical, "SEOsonar in the Admin Bar". Switch it off to take the SEOsonar menu out of the bar at the top of the screen. It is on by default, as before.
+* Pro: the cards of client mode and of the activity log have their "Learn more" link.
+* For developers: the action `seosonar_dashboard_side` (a card at the top of the second column of the dashboard).
+
+= 1.0.20 =
+* Security: in the Bulk editor, the confirmation asked before many pages are kept out of search engines now follows the size of the site. It is asked from 10 pages, or from half the published pages of that kind when that is fewer (never for fewer than 3). On a site of 9 pages, all of them could be kept out without a question.
+* Pro: on the Roles screen, client mode is saved by the "Save changes" button of the screen. It had a button of its own at the bottom of its card, which the bar of the screen could hide: the screen now has one form and one button.
+* For developers: the action `seosonar_roles_saved`; what is printed on `seosonar_roles_after` is now inside the form of the screen.
+
+= 1.0.19 =
+* Pro: client mode. The SEOsonar screens can be shown to be read, with nothing to change: for roles you choose, or for everyone while the password lock is closed. Every field is switched off and the server refuses any change sent, whatever the screen shows. The SEO box of the pages stays with whoever may edit the page; the screens of the administrators stay closed.
+* Pro: activity log (Tools). Who did what in SEOsonar, and when: settings saved (the names of what changed, never a value, a key or a password), tools run, the SEO of a page changed, the lock opened or a wrong password, requests refused. No IP address unless you ask for it; lines kept 90 days unless you choose otherwise; for administrators alone, with a CSV download.
+* The report of an operation done again on the same screen (a second save of the Bulk editor, a second rebuild of the sitemaps) takes the place of the one before: the results of one thing no longer pile up over the screen.
+* For developers: the actions `seosonar_lock_event`, `seosonar_refused` and `seosonar_roles_after`, and the filter `seosonar_read_only_view`.
+
+= 1.0.18 =
+* One thing is said once. After a save, "Settings saved" is said at the top right only: the notice of the screen no longer repeats it. The same goes for a refusal, and for the report of an operation at the bottom right.
+* Loading a screen again after a save no longer says "Settings saved" a second time.
+* Without JavaScript nothing changes: the notice of the screen says the result.
+* Fixed: the card "Your SEO tasks" of the dashboard had no room inside, its lines touched its edges.
+* Fixed: the report of a finished import also says how many items were left as they were.
+
+= 1.0.17 =
+* The plain word after a save ("Settings saved", or why a save was refused) is back at the top right of the screen, green or red, as before.
+* The dark panel at the bottom right is kept for the operations that ran: sitemaps rebuilt, an import, a save of the Bulk editor, a test of IndexNow or of the link with a front.
+
+= 1.0.16 =
+* New: the report of an operation, in the corner of the screen. After a save, a rebuild of the sitemaps, an import, a redirection, a test of IndexNow or of the link with a front: a green panel when it went well, a red one when it did not, with the list of what happened (each kind of page and its number of addresses, each line the Bulk editor could not save and why).
+* A failure, or a report of several lines, stays until you close it. A plain "done" leaves by itself after a few seconds.
+* Without JavaScript nothing changes: the notice of the screen says the result, as before.
+
+= 1.0.15 =
+* Security: the password lock now closes the requests behind its screens, not only the screens. While SEOsonar is locked, nothing of its settings, tools or exports can be read or changed through a page left open, admin-ajax, admin-post or the REST route of the settings. The SEO box of a page stays open.
+* Security: in the Bulk editor, keeping 10 pages or more out of search engines (in one save or over a few minutes) asks you to type NOINDEX first, or the password of the lock when it is on.
+* New: "Your SEO tasks" on the dashboard. The few things worth doing once on a site, ticked by SEOsonar itself when it sees them done.
+* New: a workshop for each key page, under Tools > Site structure. Three steps: the page itself, the pages that speak of it without linking to it (with the sentence, and the way to their editor), and how many pages lead to it.
+* New: SEOsonar in the admin bar. On a page of the site: its SEO box, and the speed and rich results tests of Google. The filter seosonar_admin_bar takes it out.
+* Checked: no API key is in the settings or in their export. Each key is sealed in the plugin's own table.
+
+= 1.0.14 =
+* New: a "Social" screen under Settings. Social sharing leaves the "Global SEO" screen for a screen of its own, where the profiles of the site are shown too (the same list as in "Site identity").
+* New: Open Graph (Facebook, LinkedIn, WhatsApp…) and the X card are switched one by one.
+* New: "Slack Details", off until you switch it on: two more lines under a link shared in Slack. For an article, its author and how long it takes to read; for a product, its price and whether it is in stock. Never for a page behind a password.
+
+= 1.0.13 =
+* The code now passes Plugin Check, the tool of WordPress.org, without an error: the names of the plugin's tables go through placeholders in every query, the nonce of the SEO box is checked before anything of the request is read, and what is typed in the forms is cleaned by the functions of WordPress.
+* The readme follows the lengths WordPress.org shows: the older versions of this changelog are in changelog.txt, in the folder of the plugin.
+
+= 1.0.12 =
+* New: a welcome screen after the first activation, which opens the setup.
+* Fixed: after "Save changes", the screen now shows what the site really holds. A key that was refused (Search Console, PageSpeed, AI) is said in red, where "Settings saved" was shown before. The place on the page is kept.
+* Fixed: in the block editor, a click on the SEO or the readability score opens the SEOsonar panel again.
+* Fixed: the password lock kept its data in wp_options. It now lives in the tables of the plugin like everything else; a lock set with an older version is moved there on update.
+
+= 1.0.11 =
+* Import screen: the replace confirmation now appears only after you tick "Replace", and no longer pushes the Import button out of view.
+
+= 1.0.10 =
+* The passed checks now show a green tick inside the "Good" badge instead of an emoji next to it.
+
+= 1.0.9 =
+* Readme: added the screenshots section for the WordPress.org listing.
+
+= 1.0.8 =
+* The "replace" import now asks for a confirmation before it overwrites your SEO data: your lock password when the lock is on, or a typed word otherwise. The check is made on the server.
+
+= 1.0.7 =
+* New role control: a "Risky tools" right that gates redirects, the file editor, sitemaps and the bulk editor on top of the SEOsonar screens right, so a role can manage everyday SEO without being able to change what search engines see.
+
+= 1.0.6 =
+* The secret question is now picked from a short list instead of typed, so it reads well and is stored in the site's language.
+
+= 1.0.5 =
+* The lock block length is now a setting: 15 minutes, 1 hour, or 24 hours after five wrong tries.
+* Added a show/hide eye button on the lock password fields.
+
+= 1.0.4 =
+* Fixed the toast notification showing as an empty box (its colours are now self-contained, so the text is always readable).
+* The lock screen always shows a "Forgot your password?" link now: it opens the secret-question reset, or explains the wp-config.php way out when no secret question is set.
+
+= 1.0.3 =
+* The lock screen now works without a page reload: a wrong password or answer shows a toast and keeps what you typed. "Forgot password" asks your secret question and sets a new password on the same screen, in one step.
+
+= 1.0.2 =
+* The settings lock now blocks for 24 hours after five wrong attempts (password or secret answer), with a clear message pointing to the wp-config.php escape or the site administrator.
+
+= 1.0.1 =
+* New: a "Lock now" button in the settings header to lock SEOsonar at once.
+* The save toast is now a solid colour (green for success, red for errors) with a check mark, instead of a faint white card.
+
+= 1.0.0 =
+* New: settings save without a page reload, with a toast notification.
+* New: an optional password lock on the SEOsonar settings, with secret-question recovery. The password and answer are stored hashed.
+* First stable release.
+
+= 0.100.2 =
+* Removed a duplicate image module added by mistake; the existing Images module is unchanged. The block-editor "changed" flag no longer writes to wp_postmeta. Noted the jQuery-free core in the readme.
+
+= 0.100.1 =
+* Fix: in the block editor the Save button now lights up when a SEO field is edited in the sidebar, so changes save.
+
+= 0.100.0 =
+* New: Image SEO — fills the alt text of images that have none, from a template you set, when a page is shown. Free, off by default, never overwrites alt written by hand.
+
+= 0.99.4 =
+* A thumbs-up now sits next to the green Good label on each passed check.
+
+= 0.99.3 =
+* The "Insert variable" menu now opens as a full-width list under the button in the sidebar, instead of a narrow column over the field (fixes mobile).
+
+= 0.99.2 =
+* The SEOsonar logo is now a real icon in the editor sidebar and the Panels menu, so it always shows (including on mobile).
+
+= 0.99.1 =
+* In the editor Options menu, the SEOsonar panel row now shows the name on the left and the logo on the right, no longer doubled.
+
+= 0.99.0 =
+* The "Insert variable" menu and the internal-links cards now follow the clean look of the block editor.
+
+= 0.98.0 =
+* The block editor no longer leaves an empty "Meta Boxes" strip at the bottom; the SEO box is the sidebar only.
+* The "Insert variable" menu no longer overflows in the narrow sidebar.
+
+= 0.97.0 =
+* New: "Suggest from Google" under the focus keyphrase offers related keyphrase ideas from Google autocomplete — free, no key, click to add one.
+
+= 0.96.0 =
+* A friendly word of encouragement now follows each SEO and readability check that passes.
+
+= 0.95.0 =
+* The SEO panel now reflows cleanly in the block-editor sidebar: the variable menu, the AI suggestions and the internal-link figures no longer clip or crowd.
+
+= 0.94.0 =
+* In the block editor the SEO box now lives only in the sidebar; it no longer also shows at the bottom of the page.
+
+= 0.93.0 =
+* The SEOsonar button in the top bar of the block editor now shows the name next to a clearer logo.
+
+= 0.92.0 =
+* The block-editor sidebar now holds the whole SEO box — every field, the live preview, the analysis, social appearance, schema, key pages and the advanced choices — not just a few fields. It is the real box, moved into the sidebar; it saves there through a background call and the normal way when the sidebar is closed.
+
+= 0.91.0 =
+* New: in the block editor, a SEOsonar panel that opens from the top bar (like the big SEO plugins) so the page content stays in view while you work on SEO. The SEO box still saves exactly as before — the sidebar is a view onto it. The classic editor and the WooCommerce product screens keep the box at the bottom as before.
+
+= 0.90.0 =
+* The SEO box in the block editor no longer jumps to the middle of the screen when you click a score: it opens at the bottom and scrolls just into view, so the page content stays visible above it, as on the product screen.
+
+= 0.89.0 =
+* Translation support: when Polylang or WPML is active, SEOsonar adds the hreflang alternate links that pair each language version of a page together, with an x-default on the default language. The title and description of each translation already come from that translation; nothing else is needed.
+
+= 0.88.0 =
+* Readability now matches Yoast more closely: two checks are added, each worked out on the server for French and English — the passive voice (a verb that takes "être" in the perfect, like "il est arrivé", is not taken for a passive) and reading ease (a Flesch score, with the French formula for French).
+
+= 0.87.0 =
+* New: a "Table of contents" block (and the shortcode [seosonar_toc]) that lists the headings of a page as jump links, giving each heading its own anchor. Reads only the current page and makes no outside call.
+* Added the "Tested up to" line and kept the readme ready for the WordPress.org directory.
+
+= 0.86.0 =
+* PageSpeed results restyled to match Google PageSpeed Insights: a circular score gauge, the 0–49 / 50–89 / 90–100 legend, and Core Web Vitals shown with a good/needs-improvement/poor split bar.
+
+= 0.85.0 =
+* Security hardening: Pro updates now verify a signed SHA-256 of the downloaded package before installing, and the headless refresh webhook rejects oversized bodies, rate-limits, and ignores duplicate (replayed) messages.
+
+= 0.84.0 =
+* Security hardening: AI keys are now always encrypted at rest (the plugin refuses to save a key it cannot encrypt), and the same-site broken-link scanner verifies TLS certificates by default.
+
+= 0.83.0 =
+* Pro: the "Premium" badge now shows on the Pro edition itself — muted until the licence is activated, gold once it is active.
+
+= 0.82.0 =
+* Pro: a "Premium" badge now shows in the SEOsonar admin header when the licence is active.
+
+= 0.81.0 =
+* SEOsonar now ships in two editions built from one codebase: a free edition with every SEO feature, and Pro, which adds licence activation and automatic updates.
+
+= 0.80.0 =
+* New: two blocks for internal links, and two matching shortcodes.
+* "SEOsonar Related Pages" ([seosonar_related]): on a post, it lists other published posts that share the most categories and tags with it, the most alike first. It helps readers find more of your content, and helps search engines see how your pages relate.
+* "SEOsonar Sub-pages" ([seosonar_subpages]): on a page, it lists the published child pages of that page, in menu order. Useful at the top of a section.
+* Both have a heading and a "how many at most" you can set, read only published pages, and show nothing when there is nothing to show. They render on single posts and pages only.
+* Tested on a real WordPress: the ranking, the child pages, the escaping, and both blocks in the editor and on the front.
+
+= 0.79.0 =
+* New AI tool: "Improve for the keyphrase". Beside "Write with AI" in the SEO box, a button that takes your current SEO title and meta description and rewrites them to use the focus keyphrase naturally, keeping the same meaning and the same facts. Set a focus keyphrase first; it tells you so if none is set.
+* As with "Write with AI": you read the two suggestions and choose which to use, and nothing is saved until you save the page. It invents no price, feature or figure, and the text of your page is framed so nothing typed in it can act as an instruction to the service.
+* Works with Claude, OpenAI or Gemini, your own key, as the AI generator already does.
+
+= 0.78.0 =
+* New: a SEO inspector on the front. Switch it on in Settings, Advanced, Technical. On your public pages, a small SEOsonar panel then shows, for a signed-in person who may edit the page, what SEOsonar put in the head of that very page: its SEO title, its meta description, whether search engines may index it and follow its links, its canonical address, the structured data it carries, and its SEO score.
+* A visitor who is not signed in never sees it. A person who may not edit a given page does not see it on that page. It is off until you switch it on.
+* It only reads: it changes none of the tags of the page, and never writes anything. It starts as a small "SEO" button in the corner that opens the panel; a cross closes it, and the choice is kept for the session.
+* A link in the panel opens the SEO of the page. Tested on a real WordPress: who sees it, what it shows against the real head of the page, and that the page carries exactly the same tags with it on or off.
+
+= 0.77.0 =
+* Keyphrase word forms: a keyphrase now also counts its plural and simple forms. "cable" is found where the text says "cables", "activity" where it says "activities", and the same for French ("prise" / "prises"). The checks in the SEO box of every page follow, so a page is no longer marked as missing its keyphrase only because the text uses the plural.
+* Only for words of four letters or more, so a short word is never read inside a longer one ("art" is not found in "party", "run" not in "running"). English and French endings.
+* Keyphrase ideas from Google: in the SEO box, under the searches Google shows for the page, the searches that are not yet your focus or a related keyphrase appear as chips. Click one to add it: it fills the focus keyphrase when it is empty, otherwise the next related keyphrase. These come from Google, so they are a sure starting point. Shown only on a site connected to Search Console, and only for a page Google has shown.
+* Tested with the real plugins and the bench of Search Console.
+
+= 0.76.0 =
+* New: Tools, Site structure. Two lists built from what the site already keeps, read on no public page and asking nothing of another site.
+* "Pages no other page links to": a published page that no text of your site links to, by kind of content. A page in a menu, the home page, the shop pages, a page kept out of search engines or behind a password is not listed. Open a page that speaks of the same thing and add a link; the page leaves the list the moment you save, without a new scan. The list is made from the scan of the links (Tools, Broken links): run it once if you have not.
+* "Key pages of your site": mark the few pages you most want found with a new tick, "Key page of the site", in the SEO box of a page under Advanced. A key page is put first among the pages SEOsonar suggests linking to. The screen lists your key pages with what each needs: "To update" when it has not been changed for six months (a developer can change the number of days with the `seosonar_cornerstone_stale_days` filter), and "No page links to it" when nothing links to it.
+* The number of days and the key pages follow every page you save. Nothing is changed from this screen.
+* Tested on a real WordPress with a real link table: the lists, the tick, and a key page put first among the suggestions.
+
+= 0.75.0 =
+* Import: titles stay as search engines know them. SEOsonar adds the name of the site to titles by itself ("Contact | My shop"). A title the other plugin showed without the name of the site was getting it after the import; it now keeps going without it: the import sets the tick "Leave the site name out of the title of this page" for that page, post, product or category. A title that carried the name of the site is unchanged, and has no tick.
+* How it is decided: Yoast SEO, Rank Math, All in One SEO, SEOPress, Slim SEO, SmartCrawl, SiteSEO, SureRank and the SEO panel of WPBakery show a typed title as it was typed, so the tick is set when the name of the site was not written in it. The SEO Framework adds the name of the site to a typed title itself: the tick follows its own "Remove the site title?" of the page or the category, and its switch for the whole site.
+* The tick is written only with a title the import brings. Without "Replace", a page that already has its title in SEOsonar is not touched, nor is a tick you set by hand. With "Replace", the tick follows the title that is brought. You can take it off any page afterwards.
+* Measured with the real plugins for The SEO Framework, Slim SEO, SmartCrawl, SiteSEO, SureRank, SEOPress and WPBakery Page Builder: the public title is the same before and after the import. For Yoast SEO, Rank Math and All in One SEO, tested on data stored the way they store it, not with the plugins themselves.
+* The Import screen says it in one line under the list of plugins.
+* WPBakery Page Builder: one SEO button. On a site where SEOsonar writes the tags, what is typed in WPBakery's own SEO window is shown nowhere (since 0.65.0 there is one voice per page). Its "SEO" button is no longer offered in its two editors on such a site; SEOsonar's box (backend editor) and SEOsonar's button (front editor) are the ones whose texts reach the page. What was typed in WPBakery's window before stays stored, untouched by a save of either editor, and the Import screen still brings it over ("WPBakery SEO"). Where SEOsonar does not write the tags, nothing changes. The filter `seosonar_silence_wpbakery_seo` (return false) gives both their tags and WPBakery its button back.
+* Import report: a title or description template, or a separator, of the other plugin that was left because SEOsonar already has its own was left without a word. It is now counted in "Left as they were" and listed, on the screen and in the CSV file, with what the other plugin had there, in the variables of SEOsonar, ready to be copied by hand. A template that says the same as yours is not listed.
+* Fix: the bar of "Save changes" was slightly see-through. A field passing under it, such as an empty line of the Auto links table, showed as a pale line over the bar. It is now opaque, on every settings screen.
+* Fix: "1 item to read" on the Import screen, not "1 items".
+* Auto links: no change. They are added in the texts WordPress itself shows (posts, pages, products, short descriptions of products, descriptions of categories), not in texts another plugin serves by a route of its own.
+
+= 0.74.0 =
+* New: SureRank is a source of the Import screen, after SiteSEO. What was typed for a page, a post, a product or a category comes over: SEO title, meta description, canonical address, "no index" and "no follow", the focus keyword, and the title, description and picture for sharing. Its template of the titles, its template of the descriptions and its separator come over too; SureRank has one template for the whole site, so every kind of page gets it.
+* Its variables (%title%, %site_name%, %separator%, %excerpt%...) become those of SEOsonar. One SureRank has and SEOsonar has not is taken out of the text.
+* A value that only repeats what the site already gives a page (its template copied into the page, its own address as canonical, a title for sharing equal to its SEO title) is not taken for something typed for that page.
+* SureRank has no redirections: there is nothing to bring from it there.
+* SureRank is named in the notice shown when another SEO plugin is active beside SEOsonar.
+* Fix, import from SEOPress: a page, a post or a category that "sends its visitors elsewhere" from the SEO box of SEOPress (its Redirection tab, in the free plugin) was not brought over; only the list of redirections of SEOPress PRO was read. It now becomes a redirection of SEOsonar, with the same code (301, 302, 307...). One kept for logged-in visitors only, or for logged-out visitors only, is left where it is: it is not a rule for everybody.
+* Fix, import from SEOPress: the picture for sharing is taken by the number SEOPress keeps for it. Before, it was found from its address only, which fails on a site that changed its name.
+* Nothing of the other plugin is changed or removed by an import, as before.
+* Tested with the real SureRank 1.11.1 and the real SEOPress 10.4.
+
+= 0.73.0 =
+* New: SEOsonar inside the front editor of WPBakery Page Builder. WPBakery has two editors: its backend editor stands on the edit screen of WordPress, where SEOsonar's box already is; its front editor is a screen of its own, where the box did not exist, so you had to leave the editor to write a title or a description. A SEOsonar button now stands in the top bar of the front editor, beside WPBakery's own SEO button: it opens the same panel as on the edit screen, at the right of the screen.
+* The button carries the icon of the plugin and a small dot in the colour of the SEO score of the page (green, orange, red). On a narrow screen it is a line of WPBakery's "More" menu.
+* In that panel, the search preview and the two scores follow the page as WPBakery holds it, before any save: a heading you change, a block you add or remove.
+* The panel is saved with the page, by WPBakery's own Update, Publish or Save Draft button. WPBakery's request is left exactly as WPBakery writes it; the panel follows with a request of its own. A panel you did not touch writes nothing, so it never undoes what was saved elsewhere meanwhile. If its save is refused, the panel opens and says why, and the fields wait for the next save.
+* Who sees it: the people who see the SEO box on the edit screen, for a page they may edit. Never for a grid template of WPBakery.
+* Nothing changes in WPBakery's backend editor, nor on a site without WPBakery: the module does nothing unless WPBakery opens its front editor.
+* Tested with the real WPBakery Page Builder 8.0.
+
+= 0.72.0 =
+* New: a tick in the SEO box of a page, a post, a product or a category, under the SEO title: "Leave the site name out of the title of this page". SEOsonar adds the name of the site to titles ("Contact | My shop"); with the tick on, the title of that page alone is shown without it ("Contact"), whether the title was typed for the page or comes from a template. A template that carries the name of the site itself loses it for that page, with its separator. A name of the site you type yourself in the title of the page is kept: it is yours.
+* The search preview of the box follows the tick at once, and the counter of the title counts what is really shown. The title for sharing follows too, unless the page has its own.
+* A title that was cut to leave room for the name of the site gets that room back. The bulk editor counts a typed title without the name of the site for such a page, and "Write with AI" is told the title has the whole length.
+* Nothing changes for a page without the tick. The choice is kept with the SEO values of the page; every other way to save them (bulk editor, quick edit, spreadsheet, import) leaves it as it is.
+
+= 0.71.0 =
+* Fixed: in the circle of the health score, a red part ran from red to orange, and the orange of a line "to improve" started at that same orange: on a real shop, an orange part beside a red one had to be looked at twice. Each colour now stays its own from one end to the other: dark red to light red, dark orange to light orange, dark green to light green. The fine ring of the score follows the same rule.
+* New: the SEOsonar box on the home screen of the WordPress admin names the lines of its circle. Under the circle, one row per part, in the order of the parts: a dot in the colour of the part, the name of the line, its count, and "counts double" where it does. A name leads to the SEOsonar dashboard, where the full lines and their advice are. Until now the parts had a name only when the pointer was left on them.
+* The SEOsonar dashboard is not changed: its lines already stand beside the circle.
+
+= 0.70.0 =
+* Changed back: the circle of the health score is the one of 0.68.0 again. The outer ring is cut in one part per line of the "Content health" card, each part in the colour of its line, running from dark to light, with round ends; the part of the line that counts double is twice as long; the fine ring inside draws the score. The whole rings of 0.69.0 (one ring per line, three at most) are taken out.
+* Nothing else changes: the score is counted as in 0.68.0 and 0.69.0, with the line of the content counted double.
+
+= 0.69.0 =
+* Changed: the circle of the health score is made of whole rings again, one inside the other, as it was at first: a pale ring, and on it the share that passes, drawn from the top with round ends. A ring is no longer cut in parts.
+* Each ring is a line of the "Content health" card, in the colour of that line, with the colours and the run from dark to light of the original circle (red to orange, dark to light orange, dark to light green).
+* The circle draws three lines at most: the ones that count most, the first one outside. On a shop: the content, the images of the products, their prices. The other lines are read in the list beside the circle, and the score in the middle still counts them all.
+* A site with a single line has the original circle: the wide ring for that line, and the fine ring inside for the score.
+* The line that counts double (0.68.0) now shows it by having the outer ring, the widest, instead of a longer part. It still counts double in the score.
+
+= 0.68.0 =
+* Changed: in the health score, the line "Content with text to describe it" now counts double. It is the one line every site has, and the one a search result is made of. The score is still the average share of items that pass each check, with that line counted twice. Your score will move: on a shop with that line and the four product lines, a score of 53 becomes 59 for the same content.
+* Changed: in the circle, the part of a line that counts double is twice as long as the part of a line that counts once. The ring is shared out the way the score is, so the circle and the number say the same thing.
+* The card says so: the line carries the words "counts double" beside its name, and the sentence under the title of the card explains it.
+* The score and the circle are counted again as soon as this version is installed: nothing kept by an older version is shown.
+* For developers: a check added through the "seosonar_health_checks" filter may carry "weight", a whole number from 1 to 5 (1 when left out).
+
+= 0.67.0 =
+* Changed: each part of the health circle now has the colour run of the original ring, from dark to light along what is filled: dark red to orange, dark orange to yellow, dark green to light green. In 0.66.0 one run was drawn across the whole circle, so a single part showed only a slice of it and looked flat.
+* Changed: the parts have round ends, like the original ring. Where a site has so many lines that a part gets too short for round ends, the parts are cut straight. A single line still takes the whole ring, with no ends.
+* The smallest share that passes is shown as a round dot at the start of its part; leave the pointer on a part to read its exact count.
+
+= 0.66.0 =
+* Changed: the circle of the health score now follows the lines of the "Content health" card. Until now both rings were drawn to the share of the score, in one colour, whatever the lines said: a shop whose products all had an image showed no green anywhere on its circle.
+* The outer ring is cut in one part per line, in the order of the lines, from the top and clockwise. Each part has the colour of its line (green when nothing is missing, orange from 90 %, red under) and is filled as far as its count; a line where nothing passes keeps a pale part. With WooCommerce, the lines of the products (image, price, GTIN, brand) each have their part. Leave the pointer on a part to read its name and its count.
+* The inner ring draws the score, in the colour of its state, as the words under the circle say it.
+* The box on the home screen of the WordPress admin shows the same circle: it is still drawn in one place for both screens. The lines and the circle are counted once, so a part can never say something else than its line.
+
+= 0.65.0 =
+* Fixed, beside WPBakery Page Builder: a page whose own "SEO" panel of WPBakery was filled carried two meta descriptions and every social tag twice, with different texts (measured with WPBakery 8.0: one set written by SEOsonar, one by WPBakery). There is now one voice per page: where SEOsonar writes the tags, WPBakery's own are no longer printed. Nothing typed in WPBakery is changed or removed, and its editors still show it. With "SEO Tags in the Page Head" switched off in SEOsonar, WPBakery prints its tags as before.
+* New: "WPBakery SEO" is a source of the Import screen (Tools, Import). The title, the meta description, the focus keyphrase, the social title, description and picture typed in WPBakery's panel are copied into the fields of SEOsonar, page by page. A title typed with the name of the site at one end keeps it once: SEOsonar adds the name itself. The social texts WPBakery fills by itself with a copy of the title and the description are not brought over, since SEOsonar shares the title and the description anyway.
+* New: the SEOsonar dashboard says when WPBakery's panel holds texts that SEOsonar does not have, with a link to the Import screen. The note goes away once they are brought over, and comes back if somebody types there again.
+* For developers: the filter "seosonar_silence_wpbakery_seo" (return false) lets WPBakery print its own tags beside SEOsonar's.
+* Tested with the real WPBakery Page Builder 8.0: its panel filled and saved in its own editor, the public page read before and after, its back and front editors opened again, the import run from the screen. Rows that are not what WPBakery writes (no JSON, lists inside lists, very long texts, script) are read as nothing and nothing of them runs on a page.
+
+= 0.64.0 =
+* New in Broken links: a piece of script typed where an address belongs is now named "Link badly written", like href="href=". The case met on a real shop: a "Learn more" link written href="void(0);" where "javascript:void(0);" was meant. A browser takes "void(0);" for the address of a page, so the list said "404 Page not found" for an address nobody typed. The list now shows what is written in the page, says it is a piece of script, and offers no "Redirect" button: the link has to be given a real address, or taken out. The name of a page that merely starts with "void" or "javascript" is not taken for one.
+
+= 0.63.0 =
+* Changed: the SEOsonar box on the home screen of the WordPress admin now comes first on that screen. Once you have moved it, WordPress keeps the place you gave it.
+* Changed: the box shows the health score with the same circle as the SEOsonar dashboard (the two rings, the score out of 100, "Health Score" and the words of its state). The circle is now drawn in one place and styled in one file for both screens, so the two can never differ.
+* Changed: the title of the box is the logo, then the name, side by side. The logo no longer stands alone on the right.
+
+= 0.62.0 =
+* New: a SEOsonar box on the home screen of the WordPress admin ("Dashboard"). It shows the health score of your content as a coloured badge, how many published pages have a good SEO score, are to improve or have a problem, the number of broken links and of addresses visitors did not find (404), and a button to open SEOsonar. Only the people who may open the SEOsonar screens see it. Its figures are counted at most once every ten minutes, so the home screen stays fast; a module that is switched off has no line in the box.
+* Fixed in Broken links, on a site that stands behind a password (a site being built, a test site): every address of such a site answers "password asked", a real page or not, so the list said "401 Password asked" for a link to a page that simply does not exist. When an address is refused, SEOsonar now asks for the home page once: if the home page is refused the same way, the site is closed to visitors, and the list keeps what WordPress found ("404 Page not found") with a note: "Your site asks for a password, so this answer comes from WordPress." The same is done when the site refuses the call itself (403 on the home page). On an open site nothing changes: an address that alone is protected keeps its own answer.
+
+= 0.61.0 =
+* Fixed: Broken links said "401 Page not found", "403 Page not found"... for every answer. The words now follow the answer: page not found (404), page removed (410), password asked (401), access refused (403), server error (500 and more), or refused by the server. When WordPress itself finds no page at the address, the list says so under the answer.
+* New in Broken links: a link that is not an address at all, like href="href=" or href="www.site.com" typed without "https://", is now named "Link badly written" (or "Image badly written"), and the list shows what is really typed in the page instead of an address built from it. The "Redirect" button is not offered for such a link: there is nothing to redirect, the link has to be corrected in the page.
+* Fixed in Auto links, on a headless site: the address of a rule was shown, and written in the pages, with the address of the WordPress admin. It is now shown and written with the public address of the site, whatever way it was typed (from its first "/", with the admin address, with the public address, with or without "www."). Rules saved before are corrected the same way, without saving them again.
+* New in Auto links: when rules are written but "Add the links" is switched off, a notice at the top of the screen says that no link is added yet.
+* Fixed: on the Auto links and Roles screens, the note under the table was glued to its last line. A test now opens every screen of the plugin and checks that no text starts inside the end of a table.
+* Changed in Elementor: the SEOsonar button of the top bar now carries the icon of the plugin, with a small dot in the colour of the SEO score of the page (green, orange, red), instead of the three bars of the score. The head of the panel carries the logo.
+
+= 0.60.0 =
+* New: import from SmartCrawl. SEO titles and meta descriptions with its variables turned into SEOsonar's, canonical addresses, "noindex" and "nofollow" (also its "index anyway" where a whole content type is set to noindex), the main keyphrase and the others, social titles, descriptions and pictures, for pages and for categories; its templates per content type and per taxonomy, and its title separator.
+* SmartCrawl redirections: its list (an exact address, a page of the site chosen as the place, a page that is gone, patterns) and the pages that send their own visitors elsewhere from their SEO box.
+* A SmartCrawl pattern is compared with the whole address of a visit ("https://your-site.com/old/(.*)"), a pattern of SEOsonar with the path alone. Two forms are brought: one that starts with "anything", and one that starts with the address of your site, which is taken off. A pattern written as a path alone ("/old/(.*)") never sent anybody anywhere in SmartCrawl (measured), so it is not brought; neither is one of another site, nor a redirection chosen by country only.
+* New: import from SiteSEO. Titles and descriptions with its variables converted, canonical addresses, "noindex" and "nofollow", keyphrases, social titles, descriptions and pictures, for pages and for categories; its templates and its separator; and the pages and categories that send their visitors elsewhere. A redirection it applies to logged-in visitors only, or to logged-out visitors only, is not a rule for everybody: it is left there.
+* Both were measured with the real plugins (SmartCrawl 3.17.1, SiteSEO 1.4.2): data saved with each plugin's own code, then what the public pages say and where the old addresses lead compared before and after the import. They are the same.
+* The same known difference as for the other plugins: a title typed there without the name of the site gets the name of the site in SEOsonar, which adds it by one rule for the whole site.
+* Not brought: the breadcrumb title SmartCrawl keeps for a category, and the titles and pictures it keeps for X (Twitter) when they differ from those for Facebook. SEOsonar has one set for all networks.
+* Fixed: on the Import screen of a site where nothing is found, the note "No data of another SEO plugin was found on this site." was drawn over the last line of the list. It now stands under it.
+* SEOsonar now knows SmartCrawl and SiteSEO as SEO plugins, like the six others: installed beside one of them, its own tags start switched off, its sitemaps and llms.txt wait, and the dashboard says so, until that plugin is deactivated. Before, it would have printed a second set of tags beside theirs.
+* As always, the other plugin and its data are never changed, and nothing of it is ever turned into code.
+
+= 0.59.0 =
+* New: import from The SEO Framework. SEO titles, meta descriptions, canonical addresses, "noindex" and "nofollow" (also its "index, whatever the site says"), social titles, descriptions and pictures, for pages and for categories; its title separator; and the pages it sent elsewhere, which become redirections of SEOsonar.
+* New: import from Slim SEO. Titles and descriptions with its variables turned into SEOsonar's, canonical addresses, "noindex", the picture for sharing, for pages and for categories; the templates of each content type; and its redirections: an exact address, addresses that start with, end with or hold some words, patterns, and pages that are gone (410).
+* Both were measured with the real plugins (The SEO Framework 5.2.1, Slim SEO 4.11.6): data saved with each plugin's own code, then what the public pages say compared before and after the import. Titles, descriptions, noindex, social tags and redirections are the same.
+* One known difference: a title one of these plugins showed without the name of the site gets the name of the site in SEOsonar, which adds it by one rule for the whole site.
+* Fixed: Rank Math redirections "contains", "starts with" and "ends with" sent visitors to a wrong address once imported. Rank Math sends every address that matches to one fixed place; SEOsonar put that place inside the old address ("/sale/promo-winter/" went to "/sale//new-page/-winter"). They now go where Rank Math sent them. Redirections of those three kinds imported before this version are not corrected by the update: delete them on the Redirections screen, then import Rank Math again.
+* Fixed: a pattern written for Rank Math or Slim SEO, which read addresses without their first slash ("^old/(.*)"), now matches in SEOsonar, which reads them with it.
+* The older copies WordPress keeps of a text (revisions) are no longer counted as pages left aside: Slim SEO writes its data on them too.
+* Hardened: settings of another plugin stored in an unexpected form (an object where a list is expected, a list where words are expected) stopped the import screen with an error, for SEOPress, All in One SEO and Slim SEO. They are now left unread. Found by the security review of this version, with 112 calls on wrong forms; all seven plugins are now covered by that test.
+* As always, the other plugin and its data are never changed, and nothing of it is ever turned into code.
+
+= 0.58.0 =
+* New: Breadcrumbs, under Settings. Until now SEOsonar only told search engines the trail of products and shop categories. It now works out the way to every page: posts with their category, pages with their parents, other content types with their list and their own categories, categories, authors and dates.
+* New: the trail can be shown to visitors, where you put it: the block "SEOsonar Breadcrumbs" (also in the templates of a block theme), the shortcode [seosonar_breadcrumbs], or a line in a theme. A navigation landmark with an ordered list, the page itself last and not a link; a few rules lay it on one line and the rest of its look is your theme's. Nothing appears on your pages by itself.
+* New: search engines are told the trail of every page (BreadcrumbList), not only of products. One switch turns it off. A page never carries it twice, and products keep their own switch under WooCommerce.
+* New: the name of the home page, the sign between two items, "End with the page itself", and the steps through the page that lists your posts or the list of a content type.
+* New: "Breadcrumb title", a shorter name for the trail, is now in the SEOsonar box of every post, page and category. It was there for products only.
+* New: WooCommerce's own breadcrumb can show SEOsonar's trail (off until you turn it on), so that visitors and search engines are told the same way.
+* New: the answer a separate front reads carries the trail of the page ("breadcrumbs"). The Next kit (1.2.0) reads it and shows how to draw it.
+* A post in several categories follows the deepest one; the category WordPress gives by default is left out. Names are always printed as plain text.
+* For developers: the filters "seosonar_breadcrumb_trail", "seosonar_breadcrumb_terms", "seosonar_breadcrumb_taxonomy" and "seosonar_breadcrumb_source"; the functions seosonar_breadcrumbs() and seosonar_get_breadcrumbs().
+
+= 0.57.0 =
+* New: SEOsonar inside the editor of Elementor. A page built with Elementor is edited in Elementor's own editor, where SEOsonar's box did not exist: you had to leave the editor to write a title or see the score. A SEOsonar button now stands in Elementor's top bar, beside "Structure"; it opens the same panel as on the edit screen of WordPress, at the right of the page.
+* New: in that panel, the search preview and the two scores follow the page as it is shown in the editor, before any save: a heading you change, a widget you add or remove. What Elementor adds for editing (handles, "Drag widget here") is never counted.
+* New: the panel is saved with the page, by Elementor's own Publish or Update button, which lights up when you change a field of the panel. A panel you did not touch writes nothing, so it never undoes a title changed elsewhere meanwhile.
+* Elementor's new "atomic" widgets (Elementor 4) were measured through the real editor: a heading and a paragraph are read in the editor, on the saved page and on the public page. Nothing had to be fixed; it is now kept by tests.
+* The panel is not shown for Elementor's own templates, nor to a person who may not edit the page.
+* Unchanged for everyone else: on the edit screens of WordPress the box works as before; the scripts of its parts (AI, link suggestions, schema) now load with the panel itself.
+* For developers: the action "seosonar_panel_scripts" fires where the SEO panel is shown; "seosonar_box_saved" and "seosonar_item_saved" fire when it is saved from the editor of a page builder.
+
+= 0.56.0 =
+* WPBakery Page Builder: SEOsonar was measured beside the real WPBakery (8.0), on a page built with it. Such a page is kept as codes: one for a heading, one for an image, one for a button. They were read as they stand.
+* Fixed: on a page built with WPBakery, the SEO checks now read what a visitor reads. Before, the codes were counted as words (150 counted on a page of 78), no heading and no image of the builder were found, and the readability was judged on the codes.
+* Fixed: a page built with WPBakery gets its meta description from its text when you wrote none. Before, the public page had no description at all.
+* Fixed: the broken link checker reads the link of a WPBakery button and the image of an image block. Before, a broken button link was not seen.
+* Fixed: in WPBakery's own editor, the score follows what you change, block after block. Before, it moved only once the page was saved.
+* The same reading serves the link suggestions, the AI texts, llms.txt and the excerpt used in your title and description patterns.
+* What already worked, now kept by tests: Image SEO gives the images of WPBakery their alternative text, and Auto links work in its text blocks and never in its headings. WPBakery's own templates were never taken for pages of the site.
+* For developers: the filter "seosonar_post_html" lets another page builder that keeps its pages as codes write them out as HTML.
+
+= 0.55.0 =
+* Elementor: SEOsonar was measured beside the real Elementor (4.4.1), on a page built with it. What already worked is now kept by tests: the SEO score and the readability read the text built in Elementor, the description is taken from it, Image SEO gives its images their alternative text, Auto links work in its text and never in its headings, and the broken link checker reads its links, those of buttons included.
+* Fixed: Elementor's own templates are no longer taken for pages of the site. "My Templates" (which holds the kit of the site) and "Floating Elements" stood among the content types: they had SEO settings, a line in the bulk editor, a score, and a sitemap file that listed the kit although its address sends visitors elsewhere. They are left out everywhere, and the sitemap file goes away at the next rebuild.
+* For developers: the filter "seosonar_template_post_types" names the post types that hold the templates of a page builder.
+
+= 0.54.0 =
+* New: Auto links, under Tools. Write a rule, a word and the page it should lead to, and that word becomes a link wherever it stands in the text of your posts, pages and products, in the short description of products and in the description of categories. The links are added when a text is shown: what is stored in the editor is never changed, so switching Auto links off takes every one of them away.
+* New: what keeps Auto links safe: a word is linked once in a text; a text gets a few links at most (your number, three to start with); never inside a title, a link, a button, code or a caption; never a link from a page to itself, nor a second link to a page the text already links to; whole words only; the longest words first; only addresses of this site.
+* New: the big titles of the plugin (Settings, Integrations, Tools…) open the list of their screens when you point at them or reach them with the keyboard: one click to any screen. A click on the title still opens its first screen, and the row of pills stays.
+* Changed: the score icon is three rising bars: three green for good, two orange for "to improve", one red for a problem, three empty outlined bars when a page has no score yet. The same drawing in the lists, the SEO box, the Publish box and the block editor.
+* For developers: the rules of Auto links are kept in the plugin's own storage, under "seosonar_autolinks", apart from the settings.
+
+= 0.53.0 =
+* Changed: on the dashboard, the "Content health" card comes first in its column. The cards with tables (the SEO scores of your content, "Written by hand") come under it.
+
+= 0.52.0 =
+* New: AI bots, under Tools. One switch per AI crawler, in two groups: the bots that read your pages to train AI models (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, meta-externalagent, Amazonbot, Bytespider, CCBot) and the bots that read a page to answer a question and link to it (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User). Each one says in a sentence what blocking it changes.
+* New: a blocked bot gets its rule at the end of robots.txt, whether the file is the one of WordPress or the one you wrote in the File editor. A bot your own robots.txt already names keeps the rules you wrote for it. The screen shows the lines that are added.
+* New: "Also refuse them at the door": a blocked bot that still asks for a page gets "403 Forbidden" and no content. robots.txt itself is always handed out. Only the bots of the two lists can be refused that way, never a name typed by hand, so a name typed wrong cannot shut the site to its visitors.
+* New: "Other bots": names of your own, one per line. The crawlers of search engines (Googlebot, Bingbot…) are never taken there.
+* New: on a site shown by a separate front, the front receives a robots.txt with these rules as soon as a bot is blocked.
+* Changed: the Modules list of the dashboard: an icon in front of each module, and one button at the end of each line. "Settings" opens the screen of a module that is on. "Turn on" switches on a module that is off, at once when that is possible; a module that needs something from you first (a key, a name, a licence code) opens the screen where you give it.
+* Changed: the gauge of the "Content health" card has two rings, a wide one and a fine one around the number, with a soft glow in the colour of the state, and its arc goes from red at the top to orange.
+* Nothing is blocked until you switch a bot: after the update, robots.txt and your pages are exactly as before.
+
+= 0.51.0 =
+* Changed: the "Content health" card of the dashboard is redrawn. The score stands in a round gauge whose arc takes the colour of its state, with "Health Score" and a word under it: "In good shape", "Needs attention" or "High attention required". Each check has a larger name with an icon of its state, a thicker bar in the colour of that state, and the reason in a text that is easier to read. The frame of the card takes a tint of the state.
+* Changed: the link under the card reads "Recalculate".
+* Nothing else changes: the score, the checks and their thresholds are the ones of before.
+
+= 0.50.0 =
+* New: the Bulk editor, under Tools. Choose a kind of page (posts, pages, products, categories…) and get one line per page with four cells to type in: SEO title, meta description, focus keyphrase, and whether search engines may show the page. Nothing is saved while you type: the cells you changed are marked, and one button saves them all. "Undo the changes" puts them back.
+* New: in the grid, an empty cell shows in grey what the template gives, and the counters of the title and the description follow as you type, with the site name counted in a title. A text with variables is counted once saved.
+* New: lists above the grid: all pages, pages with no title or description of their own, pages with their own, pages kept out of search engines, pages by SEO score, and a search by name. 25, 50 or 100 lines per screen.
+* New: two people on one page: when someone else changed a cell since your screen was drawn, your save does not write over theirs. Your text stays in the cell, what is stored now is written under it, and you decide.
+* New: a line that cannot be saved (a page unpublished in the meantime, a page you may not edit) says why, and never stops the other lines. Enter goes down one line in a column; Ctrl + S saves.
+* Changed: the dashboard shows "Bulk editor" as active, and the name of a module that has a screen of its own leads to it.
+* Security: the grid is the plugin's own script, without any library. Each save checks the screen it comes from, the right to use SEOsonar and its SEO box, and the right to edit that very page; every text goes through the cleaning of the SEO box; one request changes at most 50 pages.
+* For developers: a module listed on the dashboard may give "link", the address of its screen in this admin.
+
+= 0.49.0 =
+* Fixed: a description no longer reads "Hello world!. Welcome…". A full stop, "!" or "?" written in a template after a value that already ends its sentence is not repeated.
+* Fixed: a variable that gives nothing no longer leaves its separator behind, as in "Shirt | . Soft cotton". The separator goes with it, and a sign left over is kept once or dropped when nothing stands before it. Only the places where a variable stood are touched: a text typed by hand, with no variable in it, comes back sign for sign.
+* Fixed: in the SEO box of a page whose category gives it a title or a description, the line under the field now names that category, instead of pointing to the content type.
+* Changed: setup, step 5: a kind of page sorted into categories shows two parts that cannot be mistaken for each other. "For all Products" above the choices and "My own", then a framed part "Only for the Products of one category", where each line says in full whose pages it is for.
+* New: Real Variation SEO: each variation is given a description in the product data, as search engines ask: its own when it has one, the product's otherwise.
+* New: the data of a product has two tabs of SEOsonar, each named after what it holds and opening with the icon and the name of SEOsonar: "Product codes" (SKU, GTIN, brand, MPN) and, for a variable product, "Variation SEO" (the list of its choices). The tab called "SEOsonar" is gone.
+* Changed: "Product codes" is redrawn: one line per code, its name with where it comes from under it, and its value in a badge at the end of the line: green with a tick when it is there, grey with a dash when it is not set, red when it is wrong. The MPN is a line like the others.
+* New: the logo in three colours: the gauge in dark blue, the magnifier in orange, the rising arrow in green, with the name in the same dark blue. The same drawing as before, still written in the code: no image file. The WordPress menu keeps its one-colour icon.
+* New: the Headless screen carries the badge "Complete headless". A screen added by a module may name a short badge of its own ("badge", plain text, 40 characters).
+* For developers: the list of variations is printed on the new action "seosonar_wc_variation_tab"; "seosonar_wc_product_tab" still fires in "Product codes".
+
+= 0.48.0 =
+* New for headless sites: the Next.js kit now comes with the plugin. SEOsonar → Headless has a card "Next.js kit" with a "Download the Next kit" button: a zip of a few files to extract at the root of a Next project. The kit is always the one made for the version of SEOsonar you have.
+* New: the card shows the two lines to put in the .env file of the front, with the address of your WordPress filled in, and the seven steps in order.
+* New: the kit's guide, SEOSONAR-NEXT-KIT.md, is a step-by-step how-to: six steps, a check after each, and a table for when something does not work. It ends with the routes of WordPress for another kind of front (Nuxt, Astro, an app).
+* The kit holds no setting, address or secret of your site, and nothing of it runs in WordPress. The download is for people who may use the SEOsonar screens.
+* Changed in the kit (1.1.0): the guide. Its code files are those of 1.0.0.
+
+= 0.47.0 =
+* New for headless sites: "Link with the front", in SEOsonar → Headless. After a change in WordPress (a title, a page published or taken down, a redirection, a file, the settings), SEOsonar tells your front what to read again, so the change shows at once instead of after the front's cache runs out.
+* New: the front can report the addresses its visitors did not find. They fill the 404 list of SEOsonar, which stayed empty on a headless site.
+* New: one secret signs every message, both ways. It is made on request, shown once, kept sealed, and can be replaced at any time. A message with no signature, a wrong one, or one older than five minutes is refused.
+* New: "Send a test message" says whether your front accepts the link, and why not when it does not.
+* New REST route for a front: /redirect?uri=… answers what the redirections of SEOsonar say of an address, decided by WordPress with the same rules as on a WordPress site ("gone for good" included).
+* New: SEOsonar Next kit 1.0.0, supplied apart, for a Next.js front: tags as Next Metadata, structured data, redirections, the files of SEOsonar, 404 reports and the refresh route.
+* The refresh message goes only to an address on the domain of your front, and names addresses of public pages, nothing else. Nothing is sent until you give that address and a secret exists.
+
+= 0.46.0 =
+* New: Filter Pages, in SEOsonar → WooCommerce (off until you switch it on). A product category with a filter chosen, "Circuit breakers" by the brand "Schneider", can become a page for search engines.
+* New: you write the rules. A rule names a category (or every category) and one or two filters, an attribute or the brand, each with one value or every value. Nothing becomes a page without a rule.
+* New: a page a rule names gets a clean address, /product-category/breakers/brand-schneider/, its own SEO title, heading and meta description from templates (new variable %filters%), the right to be indexed with that address as canonical, and a line in the sitemap.
+* New: "Fewest Products". A combination with fewer products than this number is not a page: it stays a filtered listing, kept out of search engines.
+* New: the card shows how many pages the rules make now, with links to the first ones.
+* New for headless sites: the REST route answers for a clean filter address with the tags of the page and what the front needs to draw it (category, filters, heading, address, number of products). A helper for a Next front is supplied apart.
+* Unchanged: every filtered listing no rule names is treated exactly as before ("Noindex Filtered Listings").
+* Works with WooCommerce's own filters (attributes and brands). The filters of other plugins are not read yet.
+
+= 0.45.0 =
+* New: AI writer, in the Tools (shown while the AI generator is on). Choose a kind of page (products, product categories, posts, pages…): SEOsonar lists the pages with no title or description of their own, and the AI service proposes both for each page, from what the page says about itself.
+* New: nothing is saved by itself. Each proposal waits in its row: accept it, change it first, or skip it. Proposals wait for 30 days, also when you leave the screen: "Pages with a proposal waiting" shows them again.
+* New: "Write for the selected pages" and "Write for all the pages found", with "Stop". A run that was stopped goes on where it stopped: a page whose proposal waits is not asked for, or billed, twice.
+* New: a page that says too little about itself (almost no text, no brand, no SKU, no attribute) is not guessed at. A keyword is asked for, and the text is written around it. The keyword is saved as the keyphrase of the page when you accept.
+* New: for a product, the service now also gets the attributes shown on its page, and the rule never to guess from a SKU what the product is.
+* New: each proposal shows its length against the room there is, and warns when the keyword is not in the title or when another page already has the same title.
+* New: for a page with no main image, images of the media library whose file or title carries its SKU or its name are proposed. One click makes one the main image. No image is made, sent or fetched.
+* Security: each request of the screen needs its nonce and the right to use the SEOsonar screens, and a person can only write for, or save to, an item they may edit. At most 30 requests a minute go to the service for one person.
+
+= 0.44.0 =
+* New: a category can give a title and a description to its own pages: the products of a product category, the posts of a category. Open the category, section "Products of this category" (or "Posts of this category"), and write the two templates with variables. A page that has its own title or description keeps it.
+* New: sub-categories follow their parent, and a sub-category that sets its own comes first. When a page is in several categories, the deepest one wins; at the same depth, a category comes before a brand.
+* New: the SEO box of a page says which category its title and its description follow, with a link to it.
+* New: setup, step 5, "Descriptions of your pages". One question per kind of page (products, product categories, pages, posts), with ready-made choices and "My own". Each choice shows what it gives on a real page of your site, and "My own" shows it while you type.
+* New: in that step, for products and posts, one optional line per top category, to give its pages a different description.
+* Changed: the setup has six steps. Run again, step 5 shows what is set and changes nothing unless you choose something else.
+* Changed: nothing is read for all this on a site where no category has a template.
+
+= 0.43.0 =
+* New: PageSpeed works at once, with no Google key to create: the tests can use SEOsonar's key. The free edition tests one page a day this way, as a phone and as a computer; SEOsonar Pro tests your whole list.
+* New: PageSpeed: the switch "Use my own Google key". On, the tests go straight to Google with your key, without any limit from SEOsonar, as before. A site that already saved a key goes on using it: nothing changes for it.
+* New: PageSpeed: with SEOsonar's key, the screen says how many tests of the day are used and when they start again. Once the day is used up, the message says so in plain words and names the ways out.
+* Changed: PageSpeed: pasting a key switches to it; "Forget this key" goes back to SEOsonar's key.
+* Changed: PageSpeed: "What is sent" describes the path of a test for the key in use. With SEOsonar's key, the address of the page passes through SEOsonar's server, which keeps a count of the day's tests and nothing else.
+
+= 0.42.0 =
+* New: Real Variation SEO (WooCommerce screen, off until switched on). A variable product is described to search engines as a group of variants, each with its own price, stock, SKU, GTIN, image and address, instead of one price range.
+* New: Real Variation SEO: you choose which attributes count ("In titles"), one by one; nothing is chosen for you. An address that carries such a choice gets its own title and description, made from the title of the product and the chosen values. The title of the product itself is never changed.
+* New: Real Variation SEO: the SEOsonar tab of a variable product lists its choices, with the title and the description each one gets; either can be typed by hand for one choice.
+* New: Real Variation SEO: the description of a variable product names its choices ("Color: Red, Blue."), and two new tokens place them where you want: %variation% and %choices%.
+* New: Real Variation SEO: "Own Page for a Variation That Is Ready" (off by default). A variation with its own description and its own image gets its own canonical address and a line in the sitemap. Every other variation keeps pointing to the product page, so no copy of a page is sent to search engines. Switching it off points everything to the product again.
+* New: Real Variation SEO: on the shop, choosing a variation puts the choice in the address and shows its title; opened directly, that address gets the same title from the server. Only values of a real published variation are recognised; anything else is the product page.
+* New: for a separate front, the answer of the REST route follows the variation named in the address asked about, and says which one it recognised.
+* Changed: on a variation, the tokens %sku%, %gtin%, %price%, %excerpt% and %attr_...% give the values of that variation when it has its own.
+
+= 0.41.3 =
+* Fixed: PageSpeed: every test failed with "Request contains an invalid argument". The short list of fields asked from Google picked inside the audits and inside their details, which Google refuses. The audits are now asked for whole, with a list Google accepts.
+* Fixed: PageSpeed: should Google refuse the short list again, the reason is now read where Google writes it (its detail lines), the whole answer is asked for once and the short list is left alone for a week.
+* Changed: PageSpeed: when Google refuses the request itself, the message says so and gives Google's reason, instead of asking to check that the page is public.
+* New: PageSpeed: "Test the key". One real test of the home page with the saved key; the answer (accepted with the score, or refused and why) stays on the screen with the time of the check.
+* New: Search Console: "Test the connection". Signs in again with the saved key file and says which properties its account reads, and whether the one chosen is among them.
+* Fixed: Search Console: on a site shown by a separate front, the property picked when a key is saved is the one of the front, not of the WordPress address.
+
+= 0.41.2 =
+* Changed: the "Instant indexing" screen and dashboard line are named "IndexNow", as in the setup and in every message, so the screen is found where one looks for it (Integrations).
+* Changed: the "Run the setup again" button of the dashboard shows a gear, not the icon of the plugin.
+
+= 0.41.1 =
+* Fixed: Spreadsheet: on a site shown by a separate front, the address column is written on the front, as visitors see it, not on the WordPress address.
+* Changed: Spreadsheet: the separator you export with is remembered for you, and the screen says what to do when Excel shows everything in one column.
+* Changed: Setup: "shown by a separate front" is a question of its own (yes or no) next to the three kinds of site; Yes switches the Headless module on with the address of the front, No switches it off. The dashboard gets a real "Run the setup again" button.
+* Changed: IndexNow and llms.txt screens: the Save bar sticks to the bottom of the window like on the other screens, instead of sitting in the middle of the page.
+* Changed: IndexNow: on a site shown by a separate front, a key file "not found" right after switching on is explained: the front may keep its old list of files for five minutes, check again then; what to do if it stays.
+* New for developers: the action seosonar_front_files_changed fires when the files a separate front serves changed (a text edited, llms.txt made again or switched off, IndexNow switched on or off, its key renewed), so a front can drop its copy of /wp-json/seosonar/v1/files at once.
+
+= 0.41.0 =
+* New: Spreadsheet (Tools). Export the SEO title, meta description, focus keyphrase and index rule of posts, pages, products and categories to a CSV file for Excel, LibreOffice or Google Sheets, then import it back. The import shows every change, now and after, and writes nothing until you confirm; large files are written in batches. Lines that cannot be used are listed with their line number and the reason.
+* New: Roles (Settings). Choose, role by role, who gets the SEO box (box, Quick Edit fields, score columns) and who gets the SEOsonar screens. By default nothing changes: the box for everyone who edits, the screens for administrators. Licence, integrations and their keys, import, headless, advanced settings, this screen, the setup and switching modules stay with administrators, and a forged form cannot change them.
+* New: links to other sites (Global SEO). Open them in a new tab (with noopener) and/or mark them nofollow, with a list of domains left as they are. Applied when the page is shown: the content is never rewritten.
+* New: Setup. Four short steps after a first install: the site, who is behind it, sitemap, llms.txt and IndexNow, and the SEO plugin it may come from. Offered once, can be put aside, and run again from the dashboard.
+* Changed: switching modules on or off from the dashboard is shown to administrators only.
+
+= 0.40.4 =
+* Fixed: the red hand of the score (thumb down) is the same hand as the other two, flipped: sleeve on the left, hand facing right, thumb down. It was turned upside down, the sleeve on the right.
+* Changed: in the summary of the scores, a count of zero shows its hand in grey and its number lighter.
+
+= 0.40.3 =
+* Changed: the SEOsonar heading in Quick Edit and Bulk Edit is larger (22px, icon 28px), like the title of the SEOsonar box on the edit screen.
+
+= 0.40.2 =
+* Changed: the score icon is now a hand in a coloured disc: thumb up in green for good, pointing ahead in orange for "to improve", thumb down in red for a problem, a grey dash when there is no score yet. The shape changes with the state, not only the colour. In the lists, the Publish box, the block editor and the SEOsonar box.
+* Changed: Quick Edit and Bulk Edit show the SEOsonar heading with its icon.
+
+= 0.40.1 =
+* Changed: new icon, a search gauge with a magnifier and a rising arrow, in the admin menu, in the header of the SEOsonar screens and before the title of the SEOsonar box on the edit screen. The score icon of the lists stays the coloured signal.
+* Changed: the title of the SEOsonar box on the edit screen is larger.
+* Fixed: the search preview in "Desktop" view now shows the image of the page on the right, as Google does on a computer.
+* Fixed: in Quick Edit, a long label (such as "Expression clé" in French) no longer breaks onto two lines and pushes the next field out of line.
+
+= 0.40.0 =
+* New: Quick Edit in the lists of posts, pages and products shows the SEO title, the meta description, the focus keyphrase and the indexing rule of the page ("Indexing"). An empty title or description goes back to the template of its content type; "As the content type" drops the page's own index rule. The other robots rules and the social texts of the page stay as they are.
+* New: Bulk Edit ("Indexing") sets index or noindex on many pages at once, keeping their other robots rules. It stays on "No Change" unless you pick a value.
+
+= 0.39.0 =
+* Fixed: on the edit screen, the main image and the product gallery picked there were not counted once the box refreshed ("The page has no image"): the score is worked out as a visitor sees the page, and the right to see each image sent by the screen was asked of that visitor instead of the person editing. It is now asked of the person at the screen; an image they may not see still counts for nothing.
+
+= 0.38.0 =
+* Changed: new icon, a signal. As a score it lights up like the signal of a phone: one arc in red for a problem, two in orange to improve, all three in green for good, the others light grey; in the lists, on the edit screen and in the block editor.
+* Changed: the logo and the admin menu use the same signal, and the name in the header follows the new colours.
+
+= 0.37.0 =
+* New: for headless sites, another plugin can declare the pages its front shows (filter `seosonar_front_pages`: path or url, title, description, lang, modified). They are listed in llms.txt (one list per language, switch "Pages of the front") and in the XML sitemap with their date of change. The action `seosonar_front_pages_changed` makes both again a few minutes later.
+* New: action `seosonar_indexnow_notify` to send addresses of the front to instant indexing.
+* New: on a headless site the IndexNow key file is handed to the front by the `seosonar/v1/files` route, with robots.txt and llms.txt.
+* New: the Headless screen shows the pages declared for the front, per language.
+* New: filter `seosonar_sitemap_extra_entries` to add addresses with their date of change to the sitemap.
+
+= 0.36.0 =
+* Changed: on the llms.txt screen, the result (address, check, buttons) now sits in the first card, right under the switch, and the list is folded.
+* Changed: on the Instant indexing screen, the key of the site and its check sit right under the switch.
+* Fixed: since 0.31.0 the Plugins screen still showed version 0.30.0; the plugin header now carries the right version.
+
+= 0.35.0 =
+* New: a redirection whose old address is a live page, product or category is refused unless "Redirect anyway" is ticked; the import leaves such rules out and says why.
+* New: the rules that already hide a live page are listed at the top of the Redirections screen, each marked "live page", with one button to switch them all off (nothing is deleted).
+* Import report: the list of redirections left out is folded, the rare reasons first.
+* French translation updated.
+
+= 0.34.0 =
+* New: redirections of old addresses with a query (/?product=12, /?taxonomy=…&term=…), matched whatever the order of their parts; the home page alone stays protected. Imported from Yoast, Rank Math, All in One SEO, SEOPress and Redirection instead of being left out.
+* New: tags of ads (utm_*, gclid, fbclid, msclkid…) are left out when an address is compared, and follow the visitor to the new address.
+* New: "redirected again" next to a rule whose new address is itself redirected.
+* Headless: the list of redirections gives the path and the query of each exact rule.
+* French translation updated.
+
+= 0.33.0 =
+* New: after an import, what was left as it was and why, counted by reason; each redirection left out listed with its old and new address and its reason; the full list as a CSV file (safe to open in a spreadsheet).
+* French translation updated.
+
+= 0.32.0 =
+* New: llms.txt, under Tools. A map of your site for AI assistants, from your pages, products and categories, their SEO descriptions, and in a shop their price and stock. Your summary, your own words, main pages first, content types, limits and pages to leave out. Off until you switch it on.
+* New: llms-full.txt, the text of your main pages in Markdown, if you want it.
+* New: both files made again a few minutes after a change; kept as real files on servers that hand out .txt files themselves; given to a headless front with robots.txt.
+* French translation updated.
+
+= 0.31.0 =
+* New: Instant indexing (IndexNow), under Integrations. Bing, Yandex, Seznam, Naver and the other search engines of IndexNow told a minute after a page, product or category is published, updated, moved or removed. Off until you switch it on.
+* New: "Send to search engines" under each post and in the bulk actions; addresses sent by hand; the record of the last hundred answers, in words.
+* New: the key file checked when switched on, and put in the folder of the site when the server hands out .txt files itself. For a headless front, the file to download.
+* French translation updated.
+
+= 0.30.0 =
+* New: Internal links, in the SEO box of every page and category: pages, products and categories worth linking to, found from the keyphrases as you type, with a button that copies the address; those already linked are marked.
+* New: the links of the text counted, and how many pages link to this one after a scan of the links.
+* French translation updated.
+
+= 0.29.0 =
+* New: Image SEO, under Settings, Images. Missing alternative texts (and titles, if you want) added to the images of pages and products from a format; an image with its own keeps it.
+* New: at upload, a readable title made from the file name, and the alternative text if you want.
+* New: fill the alternative text of every image of the media library in one go, with a progress bar and an undo.
+* Fix: a page title with quotes or an ampersand was written with HTML entities in a schema.
+* French translation updated.
+
+= 0.28.0 =
+* New: Schema, in the SEO box of every page. 17 types of structured data, up to five on one page, each with its fields; empty fields fill themselves from the page.
+* New: a default schema per content type, under Settings, Schema. Posts carry a blog post by default.
+* New: a schema missing what Google needs is not printed, and the box names what is missing. "Test this page with Google" and "See the code" in the box.
+* Schemas are kept in a table of the plugin; a public page reads it only when some page has a choice of its own.
+* French translation updated.
+
+= 0.27.0 =
+* New: ten keyphrases per page: up to nine related keyphrases beside the focus keyphrase (a filter, `seosonar_related_keyphrases`, allows up to nineteen). Each one is checked on its own: in the text and how often, in the first paragraph, in the meta description, in a subheading, a repeat of another. They do not change the SEO score.
+* New: the import brings the related keyphrases of Yoast SEO Premium, Rank Math, All in One SEO and SEOPress.
+* Fix: a list of keyphrases imported from SEOPress became one long keyphrase; the first is now the focus one and the others are related.
+* French translation updated.
+
+= 0.26.0 =
+* New: PageSpeed, under Integrations. The speed of your home page and of the pages you choose, on a phone and on a computer, measured by Google's PageSpeed Insights: score, five measures, the Core Web Vitals of real visitors, and what to improve first.
+* New: "Test the speed of this page" in the SEO box of every published page, and an optional weekly test in the background.
+* New: your own Google API key, kept sealed and never shown again. The tests also run without a key, on Google's small shared allowance.
+* New icon, as drawn by its owner, and the screens take its blue.
+* French translation updated.
+
+= 0.25.0 =
+* New: Import, under Tools. Coming from Yoast SEO, Rank Math, All in One SEO or SEOPress? SEOsonar reads what they saved on the site: SEO titles, meta descriptions, focus keyphrases, canonical addresses, "noindex" and "nofollow" choices, social titles, descriptions and pictures, for pages, products, categories and tags.
+* New: their title templates and separator come over too, with each plugin's variables turned into SEOsonar's.
+* New: their redirections become SEOsonar redirections, and so do those of the Redirection plugin.
+* The other plugin and its data are never changed. By default only what is empty in SEOsonar is filled; one box replaces instead. An import can be run again without doubling anything.
+* Fix: a "#" already escaped in a regular-expression redirection is no longer refused.
+* French translation updated.
+
+= 0.24.0 =
+* New: Redirections, under Tools. Add a redirection by hand (301, 302, 307, 410; one address, a start of address, or a regular expression), switch it off, change it, remove it, see how often it is used.
+* New: a redirection is written by itself when a published page, product or category changes address. Chains are flattened and circles are refused.
+* New: the list of missing addresses (404), with "Redirect this" and "Ignore". A page taken offline is listed at once. No visitor data is kept.
+* New: CSV import and export of the redirections, a "Redirect" button on the Broken links screen, and the route `seosonar/v1/redirects` for headless fronts.
+* New icon, and the screens take its colours.
+* French translation updated.
+
+= 0.23.0 =
+* SEOsonar now keeps all its data in tables of its own. The settings, the saved states, the sealed keys and what is remembered for a while left `wp_options`; the manufacturer code (MPN) of a product left `wp_postmeta` and sits beside the SEO values of that product.
+* Deleting the plugin no longer has anything to look for in the tables of WordPress.
+* The migration tool for sites that tested NuxWP SEO (version 1.1.0) moves the old data straight into the new tables.
+
+= 0.22.0 =
+* The plugin has its own name: SEOsonar (it was NuxWP SEO during its test phase). Its folder, its settings, its tables, its REST route (`seosonar/v1`) and its translation files carry the new name.
+* Two help pages follow: `seosonar-modules-explained` and `what-seosonar-adds-to-your-pages`.
+* A site that tested NuxWP SEO moves its data with the one-time tool "SEOsonar Migration".
+
+= 0.21.0 =
+* New: Search Console, under Integrations. Connect it with a key file of your own Google account (read-only), and see the clicks, impressions, click rate and average position of your site, with the pages and the searches that bring the most clicks.
+* New: on every edit screen, under the search preview, the figures of that page in Google, where its focus keyphrase stands and the searches that led to it.
+* The figures are fetched once a day in the background and kept on your site. A fetch that fails halfway leaves the last whole figures in place.
+* The key file is kept sealed, apart from the settings, never shown again and never sent to a browser; it is deleted with the plugin.
+* Broken links: the "Kept up to date" card has its "Learn more" link.
+* French translation updated.
+
+= 0.20.0 =
+* Broken links: when a page is put in the trash, taken offline, deleted or given another address, the links that lead to it are looked up again at once, wherever they are written. No scan is needed, and the pages that hold those links are not touched. A page published again, or the page a broken link was waiting for, mends its links the same way.
+* Broken links: a weekly scan in the background, a few pages at a time, covers what changed outside the edit screens. It can be switched off on the Broken links screen.
+* Broken links: a link found broken when a page is saved is confirmed a moment later, in the background, so a redirect set by another plugin clears it without waiting for a scan.
+* French translation updated.
+
+= 0.19.0 =
+* New: a broken link checker, under Tools. A scan reads the links and the images of every published page and of every category description, and lists those that lead nowhere, each with its words, the page it was found on and a button to edit that page. A page saved from its edit screen is read again at once, and its SEO box says when it holds a broken link.
+* Links to this site are looked up by WordPress itself, without a request per link: the scan does not slow the site. Only a link found broken is asked for once over HTTP, to make sure no redirect answers for it. The old address of a page WordPress redirects is not counted as broken. Links to other sites are counted, not checked.
+* SEO box: on a product, the check on the first text of the page says "short description" when that is what it reads. A heading is no longer taken for the first paragraph. A page without an image is told once, not twice.
+* French translation updated.
+
+= 0.18.0 =
+* Edit screens: the SEO box is redrawn. One frame around it; the search preview stands beside the fields and follows them as you type; the same space between every two fields; each check on a row with its state in words (Problem, To improve, Good), the checks passed folded behind one row; "Social preview" and "Advanced" are rows that say what applies now and open on a click. In a narrow box the preview goes above the fields.
+* Scores: three bars, as a phone shows its signal, take the place of the ring: one red bar for a problem, two orange for "to improve", three green for good. In the SEO box, the Publish box, the block editor, the lists of posts and products, and the dashboard.
+* Fixed: on a screen reached through the tabs (File editor, Site identity, Content SEO, Advanced), the menu of WordPress stayed folded and the title of the browser tab had a stray mark.
+* Fixed: "Preview a page", on the dashboard, did not recognise the home page: it showed no canonical address and no structured data for "/". The card now shows the home page by itself when the dashboard opens.
+* Every card has a "Learn more" link to its help page on nuxwp.com.
+* French translation updated.
+
+= 0.17.0 =
+* Menu and tabs regrouped under big titles: Dashboard, Settings (Global SEO, Site identity, Content SEO, Advanced), Integrations (AI generator), Tools (Sitemaps, File editor), WooCommerce and Licence. The screens of a title stand in a second row under the tabs. No address changes.
+* "Text files" is now "File editor". The former "Settings" screen is now "Advanced", under "Settings".
+* Edit screens: the content of the SEO box no longer stretches over a wide screen, and the ring and the text of each score button are centred.
+* AI generator: the field for a model that is not in the list is folded behind a link.
+* Tabs: darker, larger text.
+* French translation updated.
+
+= 0.16.0 =
+* New: a "Site identity" screen. Say who is behind the site, an organisation or a person: its name, another name, a description, a logo or a photo, its profiles elsewhere and, for an organisation, its kind, legal name, e-mail, phone and postal address.
+* It is written as schema.org data (a "WebSite" block and an "Organization" or "Person" block) on the home page only. Search engines use it for the name and the logo they show for the site. Visitors see no change, and no file is added to their pages.
+* Off until you switch it on: updating changes nothing by itself. Fields left empty are left out; nothing is ever invented.
+* The screen shows what is written, exactly as it is sent.
+* On a site whose pages are served by another front, the addresses are those of that front.
+* WooCommerce: once the site identity is on, the "WebSite" block WooCommerce writes on the shop page is silenced, so a page never carries two.
+* French translation updated.
+
+= 0.15.0 =
+* Fixed: on the settings screens, a click on a switch did nothing; only a click on its name worked. The whole switch now answers: the drawing, the word beside it and its name.
+* Fixed: on a shop, switching on "Serve robots.txt" without touching its text dropped the rules WooCommerce adds. The text now starts from what the site really sends, the rules of other plugins included, so switching the file on changes nothing by itself. The screen tells when another plugin adds a rule your text does not have.
+* Edit screens: the main image, the product gallery, the SKU, the GTIN and the MPN are now counted as soon as they change on the screen, before any save. The search preview and the social card follow the main image the same way.
+* Edit screens: the two score buttons stand in the middle of the box.
+* AI generator: the model is chosen in a list that names the default, with a field beside it for a model that is not listed.
+* Tabs in a set order: the work on content first, WooCommerce beside it, then the tools, Settings, and the licence last. A screen added by another plugin can give its own place.
+* Lists narrowed to one SEO score now say so, with the number of items and a link back to the whole list.
+* Text files: a remark about a file that is switched off says first that nothing of it is sent; the "View" button always shows the file as it is now, and the screen tells that a browser can keep an old copy for up to 5 minutes.
+* Licence: removing a key that was never active on the site no longer speaks of a place given back.
+* French translation updated.
+
+= 0.14.0 =
+* New: a scan that gives every page its SEO and Readability score, with a progress bar. A score is the one the edit screen of the page shows; there is only one way to work it out.
+* Dashboard: a "Scores of your pages" card. For each content type, how many published pages have a problem, are to improve, are good, or have no score yet. A count leads to the list narrowed to those pages.
+* Lists of posts, pages, products and categories: two columns, "SEO" and "Readability", with a coloured dot and the share of checks passed. The lists of posts can be sorted by them, and narrowed with an "All SEO scores" menu.
+* The scan works in short steps (40 pages or two seconds at most per step), so a large catalogue is not a problem; one that is interrupted is taken up again.
+* A page saved from its edit screen is scored again at once. A page changed another way (import, bulk edit) goes back to "not scored": that costs one small query, and no scoring during the import.
+* The scores live in a table of their own, created at the first visit of the dashboard and removed with the plugin's data. Visitors' pages load nothing of this.
+* Fixed: on a phone, the dashboard was a little wider than the screen because of a long "robots" label in the page preview.
+* French translation updated.
+
+= 0.13.0 =
+* Pro edition: a "Licence" screen. Paste the key of your order, click "Activate": the screen shows the status, the end date and the sites used. "Check now" asks the server again; "Remove from this site" frees the place for another site.
+* The key is checked with the NuxWP licence server. Each of its answers is signed and verified: an answer that is forged, changed on the way, replayed or meant for another site is ignored.
+* An outage of the licence server switches nothing off for 7 days.
+* Updates of the Pro edition now come from nuxwp.com, with an active licence. A package is only accepted from the licence server, and only installed when it really is this plugin.
+* A package downloaded from your account on nuxwp.com activates its licence by itself on the first admin page.
+* The dashboard and the Plugins screen show where the licence stands. The key is never printed in full once saved, and leaves with the plugin when it is deleted.
+* No Pro option is locked yet in this version: the list of what stays in the free edition comes next.
+* French translation updated.
+
+= 0.12.0 =
+* New screen "Text files": robots.txt, ads.txt, humans.txt and security.txt, each with its own switch. All are off after the update: nothing changes on a site until a file is switched on.
+* robots.txt starts from the rules WordPress serves today. Your rules replace them; the address of the sitemap is still added by itself.
+* security.txt is answered at /.well-known/security.txt and at /security.txt.
+* Remarks under each text, never a refusal: the whole site closed to search engines, a rule before any "User-agent:" line, lines no search engine knows, ads.txt lines in the wrong form, a security.txt without contact or with a passed date.
+* A real file of the same name in the folder of the site is noticed: the server sends that one, and the screen says so.
+* No file is written on the server. The texts are kept in their own option, read only when one of the four addresses is asked for.
+* Headless module: the front reads the served files through a new route, seosonar/v1/files.
+* New filter: seosonar_file_content.
+* Fixed: the dashboard showed "Planned" for Social previews, which exist since 0.10.0. It now shows whether they are on.
+* French translation updated.
+
+= 0.11.0 =
+* New module, off by default: AI generator. A "Write with AI" button above the SEO title proposes an SEO title and a meta description from what is on the screen, saved or not. Each proposal has its "Use" button; nothing is saved until the page is saved.
+* Option on top: a focus keyphrase for every page and a short description for products.
+* Choice of service: Claude, OpenAI or Gemini, with your own API key and the model you want. A "Test the key" button says whether the key works.
+* Keys are sealed with a secret of the site, kept in their own option, never printed on a screen and never sent to a browser. They are removed when the plugin is deleted.
+* Usage counted by month: requests, tokens sent, tokens received.
+* Safety: fixed addresses, no redirect followed, the text of a page is handed over as data and never as instructions, answers are read as plain text and cut to the size of each field, six requests a minute for one user.
+* New hook for modules: seosonar_panel_before_fields. New filter: seosonar_ai_models.
+* French translation updated.
+
+= 0.10.0 =
+* Social sharing: Open Graph and X (Twitter) card tags on every page, printed with the other tags and sent to headless fronts through the same route.
+* Each page falls back on what search engines get: its SEO title, its meta description, its main image, then the default image of the site.
+* Edit screens: a "Social preview" section with the card as Facebook and as X draw it, a social title, a social description and an image chosen in the media library. The card follows what is being typed.
+* Global SEO: a "Social sharing" card with the switch, the default image, the X account and the kind of X card.
+* WooCommerce module: a product is shared as a product, with its price; a shop category with its own image.
+* New filters for modules: seosonar_social_tags, seosonar_social_type, seosonar_social_image_id.
+* French translation updated.
+
+= 0.9.1 =
+* Fixed: in the block editor, a click on the SEO or Readability line did nothing while the "Meta Boxes" strip was folded, because a folded strip hides all it holds. The click now unfolds the strip the way its own button does, then opens the box.
+* The click now lands on the tabs and their checks, on every edit screen, where it used to aim at the top of the box.
+
+= 0.9.0 =
+* Readability: a second tab in the SEOsonar box, with its own ring and its own line in the Publish box (in the summary of the block editor).
+* Six light checks, worked out on the server: text between two subheadings, paragraph length, sentence length, sentences in a row that start alike, a list where one is expected, and transition words in English and French.
+* Products (WooCommerce module) are read with shorter paragraphs and are expected to list their features.
+* Left out on purpose: passive voice and hard words, which need the grammar of each language.
+* New filters for modules: seosonar_panel_readability, seosonar_readability_limits, seosonar_readability_language, seosonar_transition_words.
+* French translation updated.
+
+= 0.8.0 =
+* The SEO result at a glance on every edit screen: a ring filled with the share of checks passed, in the colour of the worst one, with the count. It sits in the Publish box (in the summary of the block editor) and at the top of the checks, follows what is being typed, and a click on it leads to the SEOsonar box.
+* WooCommerce module: a "SEOsonar" tab in the product data gathers the codes of the product: SKU, GTIN with its kind (EAN, UPC, GTIN-14, ISBN) and whether it is valid, brand, and how many variations carry a GTIN.
+* New MPN field (manufacturer part number) in that tab, saved as the product meta _seosonar_mpn so imports, exports and the REST API see it. It goes into the product data, before the "SKU as MPN" option, and is available as the %mpn% variable.
+* A product without a GTIN but with an MPN passes the identifier check.
+* French translation updated.
+
+= 0.7.0 =
+* Fixed: "Insert variable" did nothing on the SEO title of posts, pages and products. The field shared its ID with the title bar WordPress prints around the box. The fields of the panel now carry IDs of their own, and the script looks for them inside the panel only.
+* More checks, still worked out on the server: number of images and images without an alternative text, a title, no H1 inside the text; with a keyphrase: its length, another page already using it, a subheading carrying it, a link using it as its text, and whether it opens the SEO title.
+* Products (WooCommerce module): short description, SKU, identifier (GTIN, also on variations; a GTIN with a wrong check digit is said so), and the gallery counted with the main image.
+* The checks are sorted into "Problems", "Improvements" and "Already optimized", each with its count.
+* New filters for modules: seosonar_panel_checks, seosonar_panel_images, seosonar_panel_min_images.
+* French translation updated.
+
+= 0.6.0 =
+* The SEO panel of the edit screens is rebuilt, for posts, pages, products and terms.
+* Search preview, mobile and desktop, drawn with the same code that prints the tags, so it always matches the page. It follows what is being typed, before saving. Products show their price and stock.
+* "Insert variable" on the SEO title and the meta description, and a coloured length meter under each.
+* Focus keyphrase with light checks: in the title, the description, the address, the first paragraph, an image text, plus the length of the title, of the description and of the text. Worked out on the server; no library is loaded.
+* Advanced: noarchive, nosnippet and noimageindex per item; canonical URL.
+* Breadcrumb title for products and shop categories (WooCommerce module), used in the breadcrumb data.
+* Switches say their state in words ("Enabled" / "Disabled"; "Sitemap enabled" on the sitemap switch).
+* French translation updated.
+
+= 0.5.1 =
+* French translation of the whole plugin. English stays the language of the plugin itself; WordPress shows the translation that matches the language of the site or of the user.
+* Options are laid out the same way on every screen: the name of the option, what it does, then its switch. Options are named for what they are ("Generate XML Sitemap", "Include Images in Sitemap").
+* Switches show a grey cross when off and a tick when on.
+* Sitemaps: a "View XML Sitemap" button replaces the raw address; the card explains what an XML sitemap is.
+* "Learn more" links to help pages, shown only where a help page exists. All addresses come from one list (filter: seosonar_help_urls).
+* Larger plugin name and icon at the top of the screens.
+
+= 0.5.0 =
+* Headless is now a module of its own, off by default and switched on from the Dashboard. A standard WordPress or WooCommerce site no longer sees any headless setting. Its settings (front address, REST route, trailing slash, front-only addresses) move to a "Headless" screen; values saved with an earlier version are kept and the module comes switched on for the sites that were using them.
+* Sitemaps: "Rebuild now" runs one content type after the other with a progress bar, without leaving the page.
+* Sitemaps: on a standard site, media pages follow the WordPress setting.
+* Dashboard: a Sitemaps status tile replaces the REST route tile.
+
+= 0.4.0 =
+* Sitemaps: an index and one set of files per content type, written as plain files and rebuilt only for the type that changed. Product images, honest modification dates, a switch per content type, extra addresses and extra sitemaps, and a check that every file was really written.
+* Headless: trailing-slash rule for the front (keep or remove, with exceptions), applied to canonical URLs, breadcrumbs, product data and sitemaps.
+* The plugin icon in the admin menu and on every screen.
+
+= 0.3.0 =
+* New admin: Dashboard, Global SEO, Content SEO, WooCommerce and Settings screens, with a shared header.
+* Dashboard: status, content health checks counted on your real content, coverage by content type, page preview and module list.
+* Headless: front-only addresses (pages that exist on the front but not in WordPress) get their own answer instead of a wrong one.
+* Media pages are no longer answered as pages unless switched on.
+* WooCommerce: the shop page no longer falls back on WooCommerce's stock description sentence.
+
+= 0.2.1 =
+* The REST route always answers as an anonymous visitor would see the page, whoever makes the request. A logged-in customer with personal prices can no longer end up in the stored answer.
+
+= 0.2.0 =
+* WooCommerce module: Product schema with offers, brand, GTIN and reviews, breadcrumbs, product tokens, grouped attribute archives, noindex for cart, checkout, account and filtered listings. WooCommerce's own structured data is replaced.
+* Core: settings storage and hooks for modules.
+
+= 0.1.0 =
+* Core engine: settings, per-item storage, three-level inheritance, tokens, page head output, REST routes, settings screen, item and term panels.

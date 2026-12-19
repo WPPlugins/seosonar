@@ -1,0 +1,52 @@
+/* SEOsonar: the circle of the health score, with its name and the words of its state.
+   One drawing (includes/Admin/Gauge.php) and one style for every place that shows it: the SEOsonar dashboard and the box
+   on the home screen of the WordPress admin. This file holds all the circle needs, colours and sizes of text included,
+   so it looks the same wherever it stands. The colours below are the ones of assets/admin.css (a test compares them). */
+.nx-gauge {
+	--nx-ink: #0f172a; --nx-text: #334155; --nx-muted: #64748b; --nx-card: #ffffff;
+	--nx-good: #15803d; --nx-good-soft: #dcfce7; --nx-warn: #b45309; --nx-warn-soft: #fef3c7; --nx-bad: #b91c1c; --nx-bad-soft: #fee2e2;
+	text-align: center; font-size: 14px; line-height: 1.5; color: var(--nx-text);
+}
+.nx-gauge *, .nx-gauge *::before, .nx-gauge *::after { box-sizing: border-box; }
+.nx-score {
+	--nx-ring-from: #0c6fa6; --nx-ring-to: #38bdf8; --nx-ring-soft: #e0f2fe; --nx-ring-glow: rgba(12, 111, 166, .22);
+	position: relative; width: 172px; height: 172px; margin: 0 auto;
+}
+.nx-score.is-good { --nx-ring-from: #15803d; --nx-ring-to: #4ade80; --nx-ring-soft: #dcfce7; --nx-ring-glow: rgba(21, 128, 61, .22); }
+.nx-score.is-warn { --nx-ring-from: #d97706; --nx-ring-to: #fbbf24; --nx-ring-soft: #fef3c7; --nx-ring-glow: rgba(217, 119, 6, .22); }
+/* Red stays red (0.71.0): it ran from red to orange until then, and an orange part beside a red one was hard to tell from it. */
+.nx-score.is-bad { --nx-ring-from: #be123c; --nx-ring-to: #f87171; --nx-ring-soft: #ffe4e6; --nx-ring-glow: rgba(190, 18, 60, .22); }
+.nx-score-ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.nx-score-track { fill: none; stroke: #e8eef5; stroke-width: 14; }
+.nx-score-track.is-inner { stroke: var(--nx-ring-soft); stroke-width: 6; }
+.nx-score-arc { fill: none; stroke-width: 14; stroke-linecap: round; }
+.nx-score-arc.is-inner { stroke-width: 4; opacity: .85; }
+/* The wide ring, cut in one part per line of the health card. Each part has the colour of its line, running from dark to
+   light along what is filled: the two colours a whole ring of that state has (--nx-ring-from and --nx-ring-to above).
+   A colour never runs into another one: dark green to light green, dark orange to light orange, dark red to light red. */
+.nx-score-part.is-good { --nx-part-soft: #dcfce7; }
+.nx-score-part.is-warn { --nx-part-soft: #fef3c7; }
+.nx-score-part.is-bad { --nx-part-soft: #fee2e2; }
+.nx-score-part-track { fill: none; stroke: var(--nx-part-soft); stroke-width: 14; }
+.nx-score-part-fill { fill: none; stroke-width: 14; stroke-linecap: butt; }
+.nx-score-part.is-round .nx-score-part-track, .nx-score-part.is-round .nx-score-part-fill { stroke-linecap: round; }
+.nx-part-from.is-good { stop-color: #15803d; }
+.nx-part-to.is-good { stop-color: #4ade80; }
+.nx-part-from.is-warn { stop-color: #d97706; }
+.nx-part-to.is-warn { stop-color: #fbbf24; }
+.nx-part-from.is-bad { stop-color: #be123c; }
+.nx-part-to.is-bad { stop-color: #f87171; }
+.nx-score-from { stop-color: var(--nx-ring-from); }
+.nx-score-to { stop-color: var(--nx-ring-to); }
+.nx-score-disc {
+	position: absolute; top: 50%; left: 50%; display: flex; align-items: baseline; justify-content: center; width: 92px; height: 92px; padding-top: 29px; box-sizing: border-box;
+	transform: translate(-50%, -50%); border-radius: 50%; background: var(--nx-card); box-shadow: 0 0 0 4px var(--nx-ring-soft), 0 6px 18px var(--nx-ring-glow);
+}
+.nx-score-value { font-size: 36px; font-weight: 700; color: var(--nx-ink); letter-spacing: -0.03em; line-height: 1; }
+.nx-score-max { font-size: 14px; color: var(--nx-muted); margin-left: 2px; }
+.nx-gauge p.nx-gauge-name { margin: 14px 0 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--nx-ink); }
+.nx-gauge p.nx-gauge-state { margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
+.nx-pill { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.nx-pill.is-good { background: var(--nx-good-soft); color: var(--nx-good); }
+.nx-pill.is-warn { background: var(--nx-warn-soft); color: var(--nx-warn); }
+.nx-pill.is-bad { background: var(--nx-bad-soft); color: var(--nx-bad); }
